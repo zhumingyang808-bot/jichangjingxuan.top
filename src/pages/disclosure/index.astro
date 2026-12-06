@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="商业合作与推广关系披露"
+  description="机场精选的联盟推广关系披露、免责声明与隐私原则。"
+  canonicalPath="/disclosure/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '推广披露', url: '/disclosure/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">AFFILIATE DISCLOSURE &amp; DISCLAIMER</span>
+      <h1 class="serif">商业合作与推广关系披露</h1>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <h2>一、推广链接与佣金说明</h2>
+    <p>
+      机场精选是一个免费向中文用户开放的信息整理与知识库站点。为了维持服务器与内容更新成本，本站收录的机场品牌注册链接包含推广追踪代码（Affiliate Links），并在 HTML 属性上统一标注 <code>rel="nofollow sponsored noopener noreferrer"</code>。
+    </p>
+    <p>
+      当您通过这些链接注册或订阅服务时，本站可能会获得一定比例的推广佣金，但这<strong>不会增加您的任何购买成本</strong>，部分品牌配合本站收录的专属优惠码还可享受额外折扣。
+    </p>
+
+    <h2>二、独立性与免责声明</h2>
+    <ul>
+      <li>本站并非任何一家机场或客户端软件的官方运营方，不代收任何订阅费用，也不对第三方服务商的服务连续性、退款政策或节点可用性承担担保责任。</li>
+      <li>价格、流量配额、优惠码有效期及节点列表可能随服务商调整而变化，请以各品牌官网实时结算页为准。</li>
+      <li>所有客户端教程与网络知识仅用于合法合规的跨境办公、学术检索、技术开发与隐私安全学习，请自觉遵守所在地法律法规。</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="评测与排序方法论"
+  description="说明机场精选的收录标准、前六名固定商业顺位与其余品牌随机规则、事实核查口径及数据更新机制。"
+  canonicalPath="/methodology/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '方法与披露', url: '/methodology/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">METHODOLOGY &amp; FACT STANDARDS</span>
+      <h1 class="serif">评测、排序方法与事实核查标准</h1>
+      <p class="lead">
+        透明是评测媒体建立信任的唯一前提。以下说明本站如何整理 30 家机场资料、如何区隔商业顺序与客观数据。
+      </p>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <h2>一、榜单排序原则</h2>
+    <ul>
+      <li><strong>Top 6 主推序列：</strong>前六名（快狸、极连云、光年梯、大佬云、光速云、暮光加速）按本期合作与主推顺序固定排列。</li>
+      <li><strong>第 7 至第 30 名：</strong>其余 24 家收录品牌采用随机顺位编排，并在档案中如实展示其公开价格与优惠码。</li>
+      <li><strong>不以商业排序冒充实测排名：</strong>商业推荐顺序与技术实测结果严格分开标注。</li>
+    </ul>
+
+    <h2>二、四级事实状态标签</h2>
+    <ol>
+      <li><strong>官方/提供资料整理：</strong>价格、优惠码、开业年份或卖点来自品牌公开页面或项目方提供资料，已核对一致。</li>
+      <li><strong>部分字段待核查：</strong>如入门套餐仅给出价格但未写明月流量上限，本站以“待核查”标出，不作猜测补全。</li>
+      <li><strong>本站独立测试：</strong>仅当本站编辑团队在明确日期、本地宽带、客户端版本与节点条件下完成测速时才使用该标签（当前 30 家品牌暂未标注此项）。</li>
+      <li><strong>用户反馈 / 第三方来源：</strong>用于补充长期口碑或异常观察，并标明出处范围。</li>
+    </ol>
+
+    <h2>三、给读者的购前建议</h2>
+    <p>
+      代理节点的实际表现受本地运营商（电信、联通、移动、广电）、所在城市出口、晚高峰拥堵与客户端配置影响极大。<strong>无论任何榜单排名第几，首次使用新机场均建议优先购买最短周期（月付）或小额体验包验证可用性</strong>，切勿在未测试前直接购买多年期大额套餐。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.65rem;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+</style>

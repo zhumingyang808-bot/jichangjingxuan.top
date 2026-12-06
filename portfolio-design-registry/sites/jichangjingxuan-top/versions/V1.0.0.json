@@ -1,0 +1,16 @@
+{
+  "site_id": "jichangjingxuan-top",
+  "design_version": "V1.0.0",
+  "recorded_at": "2026-12-06T15:50:00+08:00",
+  "domain": "https://jichangjingxuan.top/",
+  "brand_name": "机场精选",
+  "visual_concept": "独立杂志编辑部 (60%) × 瑞士国际主义网格 (25%) × Stripe 数据比较 (15%)",
+  "colors": {
+    "bg_paper": "#F7F4EE",
+    "bg_surface": "#FFFFFF",
+    "ink_primary": "#161615",
+    "accent_vermilion": "#C83E2B",
+    "accent_cobalt": "#1D4ED8"
+  },
+  "built_pages_count": 62
+}

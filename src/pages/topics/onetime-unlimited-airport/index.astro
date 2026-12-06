@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+
+const oneTimeBrands = BRANDS.filter(
+  (b) => b.billingType === '一次性不限时' || b.tags.includes('不限时套餐')
+);
+---
+
+<BaseLayout
+  title="2026 不限时流量包与备用机场专题：按量计费价格对比与双订阅策略｜机场精选"
+  description="汇总 2026 年提供一次性不限时流量包的机场品牌（灵猫、光速云、U1S1、星岛梦），计算每 GB 成本并详解低频用户与主力备用双订阅方案。"
+  canonicalPath="/topics/onetime-unlimited-airport/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐价格', url: '/pricing/' },
+    { name: '不限时与备用机场专题', url: '/topics/onetime-unlimited-airport/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">TOPIC CLUSTER 02 // ONE-TIME UNLIMITED &amp; BACKUP PLANS</span>
+      <h1>2026 不限时流量包与备用机场专题</h1>
+      <p class="lead">
+        <strong>Answer-First 结论：</strong>如果你每月实际代理流量低于 20GB，或需要一条主力月付之外的防断网灾备线路，一次性不限时流量包无需担心月底清零，是性价比最高且最省心的选择。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <h2 class="sec-h2">一、支持不限时流量包的收录品牌（共 {oneTimeBrands.length} 家）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>代表套餐</th>
+            <th>标示价格</th>
+            <th>流量配额</th>
+            <th>单 GB 成本</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            oneTimeBrands.map((b) => {
+              const p = b.plans.find((x) => x.billingCycle === '一次性不限时') ?? b.plans[0];
+              return (
+                <tr>
+                  <td class="mono">#{String(b.displayOrder).padStart(2, '0')}</td>
+                  <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                  <td>{p.name}</td>
+                  <td class="mono">¥{p.priceCny}</td>
+                  <td class="mono">{p.trafficGb ? `${p.trafficGb} GB` : '见官网不限时档'}</td>
+                  <td class="mono">{getUnitPricePerGb(p.priceCny, p.trafficGb)}</td>
+                  <td class="ops">
+                    <a href={`/reviews/${b.slug}/`}>深度评测</a>
+                    <a href={b.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go">官网 ↗</a>
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top: 2.5rem;">
+      <h2>二、什么时候选不限时包，什么时候选月付？</h2>
+      <p>
+        请记住一条简单分界线：<strong>月均流量 &lt; 25GB 或纯作备用，选不限时流量包；月均流量 &gt; 50GB，选常规月付单 GB 更便宜</strong>。详细成本曲线请阅读 <a href="/wiki/monthly-vs-onetime-unlimited-plans/">月付机场与一次性不限时流量包深度对比</a>。
+      </p>
+      <h2>三、相关专题与排障指南</h2>
+      <ul>
+        <li><a href="/wiki/airport-risk-identification-guide/">机场风险识别指南：为什么建议“主力月付 + 备用不限时”双订阅</a></li>
+        <li><a href="/pricing/">查看全部 30 家固定套餐价格台账 →</a></li>
+        <li><a href="/topics/iepl-iplc-airport/">相关专题：IEPL/IPLC 专线机场专题 →</a></li>
+        <li><a href="/topics/cheap-monthly-airport/">相关专题：20 元以内月付机场专题 →</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: 2.25rem; border-bottom: 1px solid var(--border-hairline); background-color: rgba(15, 22, 35, 0.85); }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 0.35rem 0 0.7rem; color: #FFFFFF; }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 72ch; }
+  .sec-h2 { font-size: 1.38rem; margin: 0 0 1rem; color: #FFFFFF; }
+  .ops { display: flex; gap: 0.65rem; white-space: nowrap; font-size: 0.85rem; font-weight: 600; }
+  .go { color: #34D399; text-decoration: none; }
+</style>

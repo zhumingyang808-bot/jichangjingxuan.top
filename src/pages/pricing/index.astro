@@ -1,0 +1,243 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+
+interface FlatPlanRow {
+  displayOrder: number;
+  brandName: string;
+  brandSlug: string;
+  affUrl: string;
+  couponCode: string | null;
+  planName: string;
+  billingCycle: '月付' | '年付轻量' | '一次性不限时';
+  priceCny: number;
+  trafficGb: number | null;
+  note?: string;
+  sourceNote: string;
+}
+
+const allPlans: FlatPlanRow[] = BRANDS.flatMap((b) =>
+  b.plans.map((p) => ({
+    displayOrder: b.displayOrder,
+    brandName: b.name,
+    brandSlug: b.slug,
+    affUrl: b.affUrl,
+    couponCode: b.couponCode,
+    planName: p.name,
+    billingCycle: p.billingCycle,
+    priceCny: p.priceCny,
+    trafficGb: p.trafficGb,
+    note: p.note,
+    sourceNote: b.factStatus
+  }))
+);
+
+const monthlyPlans = allPlans.filter((p) => p.billingCycle === '月付');
+const annualPlans = allPlans.filter((p) => p.billingCycle === '年付轻量');
+const oneTimePlans = allPlans.filter((p) => p.billingCycle === '一次性不限时');
+---
+
+<BaseLayout
+  title="2026 机场套餐价格对比表：月付、轻量年付、不限时流量包单 GB 成本台账｜机场精选"
+  description="固定、完整、直接展示 30 家机场的月付、轻量年付及一次性不限时套餐价格与可复算单 GB 成本，附流量倍率与预算模型深度解析，不做黑箱智能排序。"
+  canonicalPath="/pricing/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐价格', url: '/pricing/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">FIXED PRICING LEDGER // NO SMART SORTING</span>
+      <h1>2026 机场套餐价格对比表：月付、轻量年付、不限时流量包单 GB 成本台账</h1>
+      <p class="lead">
+        所有套餐按<strong>月付、年付轻量、一次性不限时</strong>分类固定、完整、直接展示，不做智能化套餐推荐或算法排序。每 GB 成本均按 <code>价格 ÷ 流量(GB)</code> 直接复算，缺失流量字段标为“待核查”。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <div class="callout">
+      <div class="callout-title">价格透明口径与防误导声明</div>
+      <p style="margin:0; font-size:0.9rem;">
+        1. <strong>严禁年付折算冒充月付：</strong>轻量年付套餐已单独列示于第二表。<br />
+        2. <strong>倍率与设备数限制：</strong>原始资料未披露具体倍率和设备数上限的条目统一标明“待核查”，请以官网结算页为准。
+      </p>
+    </div>
+
+    <h2 class="table-h2">一、月付入门套餐完整台账（共 {monthlyPlans.length} 项）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>月付价格</th>
+            <th>月流量</th>
+            <th>每 GB 成本（可复算）</th>
+            <th>优惠码</th>
+            <th>倍率/设备</th>
+            <th>来源状态</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            monthlyPlans.map((row) => (
+              <tr>
+                <td class="mono">#{String(row.displayOrder).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${row.brandSlug}/`}>{row.brandName}</a></strong></td>
+                <td>{row.planName}</td>
+                <td class="mono">¥{row.priceCny}/月</td>
+                <td class="mono">{row.trafficGb ? `${row.trafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(row.priceCny, row.trafficGb)}</td>
+                <td class="mono">{row.couponCode ?? '暂无'}</td>
+                <td class="muted-cell">待核查</td>
+                <td><span class="tag">{row.sourceNote}</span></td>
+                <td>
+                  <a href={row.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go-link">
+                    官网 ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="table-h2" style="margin-top: 2.5rem;">二、年付轻量套餐台账（共 {annualPlans.length} 项）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>折合参考价</th>
+            <th>流量配额</th>
+            <th>每 GB 参考</th>
+            <th>说明（非单月购入价）</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            annualPlans.map((row) => (
+              <tr>
+                <td class="mono">#{String(row.displayOrder).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${row.brandSlug}/`}>{row.brandName}</a></strong></td>
+                <td>{row.planName}</td>
+                <td class="mono">¥{row.priceCny}（年付轻量折算）</td>
+                <td class="mono">{row.trafficGb ? `${row.trafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(row.priceCny, row.trafficGb)}</td>
+                <td>{row.note ?? '需按年支付，非实际月付'}</td>
+                <td>
+                  <a href={row.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go-link">
+                    官网 ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="table-h2" style="margin-top: 2.5rem;">三、一次性不限时套餐台账（共 {oneTimePlans.length} 项）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>一次性价格</th>
+            <th>总流量配额</th>
+            <th>每 GB 成本（可复算）</th>
+            <th>优惠码</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            oneTimePlans.map((row) => (
+              <tr>
+                <td class="mono">#{String(row.displayOrder).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${row.brandSlug}/`}>{row.brandName}</a></strong></td>
+                <td>{row.planName}</td>
+                <td class="mono">¥{row.priceCny}</td>
+                <td class="mono">{row.trafficGb ? `${row.trafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(row.priceCny, row.trafficGb)}</td>
+                <td class="mono">{row.couponCode ?? '暂无'}</td>
+                <td>
+                  <a href={row.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go-link">
+                    官网 ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Rich Pricing Analysis Guide -->
+    <div class="prose" style="margin-top: 3rem;">
+      <h2>四、如何读懂机场套餐价格？三项隐性成本拆解</h2>
+      <h3>1. 标称流量 ≠ 实际可用流量（节点倍率影响）</h3>
+      <p>
+        同样是 ¥20/月 100GB 的套餐，如果 A 机场全线节点为 <code>1x</code> 倍率，而 B 机场晚高峰主力专线节点为 <code>2x</code> 倍率，那么在 B 机场的实际可用流量只有 50GB，真实单 GB 成本直接翻倍。详见 <a href="/wiki/traffic-multiplier-and-billing-cycles/">流量倍率与计费周期解析</a>。
+      </p>
+      <h3>2. 不同月度用量的合理预算区间</h3>
+      <ul>
+        <li><strong>轻度检索与 AI 对话（月耗 15GB–40GB）：</strong>优先对比 ¥12–¥19/月入门档，或直接购买百元级不限时流量包（折合半年至一年摊销更省心）。</li>
+        <li><strong>日常办公与 1080P 流媒体（月耗 80GB–150GB）：</strong>重点查看 ¥15–¥25/月 100GB–150GB 档位，每 GB 成本普遍落在 ¥0.100–¥0.180 之间。</li>
+        <li><strong>4K 视频、大文件同步与多设备家庭共享（月耗 150GB–200GB+）：</strong>关注 160GB–200GB 入门档或在中高阶套餐中核算单 GB 边际成本。</li>
+      </ul>
+      <h3>3. 优惠码使用与续费提醒</h3>
+      <p>
+        绝大多数机场优惠码仅针对<strong>首次下单或指定周期</strong>生效，续费时可能恢复原价。使用本站收录的优惠码前，请先查看对应 <a href="/brands/">品牌档案页</a> 的备注与冲突说明，以官网结算页最终应付金额为准。
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+  .page-head h1 {
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.65rem;
+    color: #FFFFFF;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 70ch;
+  }
+  .table-h2 {
+    font-size: 1.38rem;
+    margin: 1.75rem 0 0.85rem;
+    color: #FFFFFF;
+  }
+  .muted-cell {
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+  }
+  .go-link {
+    color: #34D399;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+</style>

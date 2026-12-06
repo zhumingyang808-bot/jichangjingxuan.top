@@ -1,0 +1,344 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { BRANDS, getUnitPricePerGb, type AirportBrand } from '@/data/brands';
+
+export async function getStaticPaths() {
+  const reviewEntries = await getCollection('reviews');
+  const reviewMap = new Map(reviewEntries.map((entry) => [entry.data.brandSlug, entry]));
+
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: {
+      brand,
+      reviewEntry: reviewMap.get(brand.slug) ?? null
+    }
+  }));
+}
+
+interface Props {
+  brand: AirportBrand;
+  reviewEntry: Awaited<ReturnType<typeof getCollection<'reviews'>>>[number] | null;
+}
+
+const { brand, reviewEntry } = Astro.props;
+const rendered = reviewEntry ? await render(reviewEntry) : null;
+const ReviewContent = rendered ? rendered.Content : null;
+const tocHeadings = rendered ? rendered.headings.filter((h) => h.depth === 2) : [];
+
+const peers = BRANDS.filter(
+  (b) => b.slug !== brand.slug && b.billingType === brand.billingType
+).slice(0, 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: reviewEntry
+    ? reviewEntry.data.title
+    : `${brand.name} 2026 独立深度评测：套餐价格、线路架构与风险分析`,
+  description: reviewEntry
+    ? reviewEntry.data.description
+    : `${brand.name} 20 维标准评测：入门 ¥${brand.starterPriceCny}，资料完整度 ${brand.completenessScore}%，明确区分提供资料与实测状态。`,
+  datePublished: brand.checkedAt,
+  dateModified: reviewEntry ? reviewEntry.data.updatedAt : brand.checkedAt,
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName
+  },
+  mainEntityOfPage: new URL(`/reviews/${brand.slug}/`, SITE_CONFIG.domain).toString()
+};
+---
+
+<BaseLayout
+  title={reviewEntry ? `${reviewEntry.data.title}｜机场精选` : `${brand.name} 2026 独立深度评测｜套餐、线路、优缺点与适用人群`}
+  description={articleSchema.description}
+  canonicalPath={`/reviews/${brand.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '深度评测', url: '/reviews/' },
+    { name: `${brand.name}评测`, url: `/reviews/${brand.slug}/` }
+  ]}
+  jsonLd={articleSchema}
+>
+  <article>
+    <header class="review-hero">
+      <div class="container">
+        <div class="hero-tags mono">
+          <span class="tag tag-cobalt">展示序 #{String(brand.displayOrder).padStart(2, '0')}（{brand.orderType}）</span>
+          <span class="tag">资料完整度：{brand.completenessLevel} ({brand.completenessScore}%)</span>
+          <span class={`tag ${brand.factStatus === '官方/提供资料整理' ? 'tag-ok' : 'tag-warn'}`}>{brand.factStatus}</span>
+          <span class="tag tag-vermilion">实测状态：暂未实测</span>
+          {reviewEntry && <span class="tag tag-ok">万字级深度评测 · 约 {reviewEntry.data.readingMinutes} 分钟</span>}
+        </div>
+        <h1>{reviewEntry ? reviewEntry.data.title : `${brand.name} 独立深度评测（20 维标准档案）`}</h1>
+        <p class="hero-lead">
+          <strong>Answer-First 结论：</strong>{brand.name} 的入门门槛为 <strong>¥{brand.starterPriceCny}/{brand.billingType === '一次性不限时' ? '一次性不限时' : '月'}</strong>{brand.starterTrafficGb ? `（${brand.starterTrafficGb}GB，折合 ${getUnitPricePerGb(brand.starterPriceCny, brand.starterTrafficGb)}）` : '（流量额度待核查）'}。本评测严格基于当前可核查资料与技术逻辑分析，不将广告宣传包装为独立实测结论。
+        </p>
+        <div class="hero-bar">
+          <a href={`/brands/${brand.slug}/`} class="btn btn-outline">查看简洁品牌档案</a>
+          <a
+            href={brand.affUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="btn btn-primary"
+          >
+            前往 {brand.name} 官网（推广链接） ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class={`container review-body ${tocHeadings.length > 0 ? 'has-toc' : ''}`}>
+      {
+        tocHeadings.length > 0 && (
+          <aside class="toc-aside" aria-label="评测目录">
+            <div class="toc-box">
+              <strong class="mono">评测章节导航（{tocHeadings.length} 节）</strong>
+              <ul>
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+        )
+      }
+
+      <div class="prose">
+        {
+          ReviewContent ? (
+            <ReviewContent />
+          ) : (
+            <>
+              <h2>01. 品牌背景</h2>
+              <p>
+                {brand.name}{brand.englishName ? `（${brand.englishName}）` : ''}在机场精选品牌数据库中的核查日期为 <strong>{brand.checkedAt}</strong>。
+                {brand.foundedYear ? `根据提供资料，其标注开业时间为 ${brand.foundedYear} 年。` : '原始提供资料中未标注具体开业年份，标记为“待核查”，不作臆测。'}
+                {brand.aliases && brand.aliases.length > 0 ? ` 备注别名/对应记录：${brand.aliases.join('、')}。` : ''}
+              </p>
+
+              <h2>02. 品牌定位</h2>
+              <p>{brand.tagline}</p>
+
+              <h2>03. 基础信息总览</h2>
+              <ul>
+                <li><strong>目录展示顺位：</strong>#{String(brand.displayOrder).padStart(2, '0')}（{brand.orderType}，仅表示展示顺序，非性能排名）</li>
+                <li><strong>品牌资料完整度：</strong>{brand.completenessLevel}（{brand.completenessScore}%）</li>
+                <li><strong>优惠码记录：</strong>{brand.couponCode ? `${brand.couponCode}${brand.couponNote ? `（${brand.couponNote}）` : ''}` : '暂无'}</li>
+                <li><strong>资料冲突记录：</strong>{brand.conflictNote ?? '未发现原始字段内部冲突'}</li>
+              </ul>
+
+              <h2>04. 套餐与价格</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>套餐名称</th>
+                      <th>计费周期</th>
+                      <th>标示价格</th>
+                      <th>流量配额</th>
+                      <th>可复算单 GB 成本</th>
+                      <th>说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      brand.plans.map((p) => (
+                        <tr>
+                          <td><strong>{p.name}</strong></td>
+                          <td>{p.billingCycle}</td>
+                          <td class="mono">¥{p.priceCny}</td>
+                          <td class="mono">{p.trafficGb ? `${p.trafficGb} GB` : '待核查'}</td>
+                          <td class="mono">{getUnitPricePerGb(p.priceCny, p.trafficGb)}</td>
+                          <td>{p.note ?? '以官网结算页为准'}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>05. 流量与倍率</h2>
+              <p>
+                {brand.starterTrafficGb ? `基础方案标注包含 ${brand.starterTrafficGb}GB 流量。` : '基础方案未在原始资料中写明流量上限（待核查）。'}
+                各节点具体流量倍率（如 1x、1.5x 或专线高倍率）及月度重置日规则未在原始资料中逐条披露，建议购买前在官网套餐详情页核实，避免高倍率节点造成实际可用流量缩水。详见 <a href="/wiki/traffic-multiplier-and-billing-cycles/">流量倍率与计费周期解析</a>。
+              </p>
+
+              <h2>06. 线路架构</h2>
+              <p>{brand.routeArchitecture}。注：技术原理可参阅 <a href="/wiki/iepl-iplc-vs-bgp-transit/">IEPL/IPLC 专线与 BGP 中转架构区别</a>，但最终晚高峰表现仍取决于实际带宽余量与本地宽带出口。</p>
+
+              <h2>07. 节点地区</h2>
+              <p>{brand.regions}。</p>
+
+              <h2>08. 协议资料</h2>
+              <p>公开资料涉及协议：<strong>{brand.protocols.join('、')}</strong>。协议差异可参阅 <a href="/wiki/vless-vmess-trojan-hysteria2-comparison/">主流代理协议对比</a>。</p>
+
+              <h2>09. 客户端兼容</h2>
+              <p>
+                {brand.clientCompatibility}。桌面端推荐参考 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a> 或 <a href="/clients/v2rayn/">v2rayN</a>，移动端可参考 <a href="/clients/shadowrocket/">Shadowrocket</a> 与 <a href="/clients/v2rayng/">v2rayNG</a>。
+              </p>
+
+              <h2>10. AI 与流媒体资料</h2>
+              <p>{brand.aiStreamingInfo}。由于 Netflix、Disney+、ChatGPT、Claude 等平台风控策略动态变化，本站不承诺任何品牌的长期解锁能力，相关注意事项请查阅 <a href="/wiki/chatgpt-claude-node-selection/">AI 工具降风控指南</a>。</p>
+
+              <h2>11. 真实测速资料</h2>
+              <div class="callout">
+                <div class="callout-title">实测边界声明：{brand.speedTestStatus}</div>
+                <p style="margin:0;">
+                  机场精选坚持不伪造延迟、下载/上传速度或晚高峰丢包截图。目前 {brand.name} 尚未纳入本站独立实测批次，后续若补充真实测试，将完整公开测试日期、宽带运营商、客户端版本与测试节点。
+                </p>
+              </div>
+
+              <h2>12. 使用限制</h2>
+              <p>同时在线设备数、峰值限速、公平使用策略（FUP）与退款条款均未在当前原始资料中给出完整说明，标为“待核查”。订阅前请务必阅读服务商后台的服务条款（ToS）。</p>
+
+              <h2>13. 优点与不足（基于现有可核查资料）</h2>
+              <ul>
+                <li><strong>已知亮点：</strong>{brand.highlights.join('；')}。</li>
+                <li><strong>当前不足 / 信息缺口：</strong>缺少独立晚高峰实测数据；{brand.starterTrafficGb ? '设备限制与倍率规则待补充' : '基础套餐流量额度、设备限制与协议细节均待补充'}。</li>
+              </ul>
+
+              <h2>14. 适用人群</h2>
+              <p>
+                {brand.billingType === '一次性不限时'
+                  ? '适合月度流量消耗较低、或需要一条不按月清零的备用订阅线路的用户。'
+                  : `适合预算在 ¥${brand.starterPriceCny}/月 左右、愿意先通过月付小包验证本地宽带实际连通性的用户。`}
+              </p>
+
+              <h2>15. 不适用人群</h2>
+              <p>不适合要求“100% 独享静态住宅 IP”的跨境电商店铺主账号后台，也不适合未经月付验证便计划直接大额多年付的用户。</p>
+
+              <h2>16. 风险与注意事项</h2>
+              <p>所有代理服务均存在入口维护、订阅域名调整或政策波动风险。建议不要把订阅链接分享至公开社群，并阅读 <a href="/wiki/airport-risk-identification-guide/">机场风险识别指南</a> 做好备用方案。</p>
+
+              <h2>17. 同类型竞品对比</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>品牌</th>
+                      <th>计费方式</th>
+                      <th>入门价格</th>
+                      <th>流量配额</th>
+                      <th>单 GB 参考</th>
+                      <th>查看</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      peers.map((peer) => (
+                        <tr>
+                          <td><strong>{peer.name}</strong></td>
+                          <td>{peer.billingType}</td>
+                          <td class="mono">¥{peer.starterPriceCny}</td>
+                          <td class="mono">{peer.starterTrafficGb ? `${peer.starterTrafficGb} GB` : '待核查'}</td>
+                          <td class="mono">{getUnitPricePerGb(peer.starterPriceCny, peer.starterTrafficGb)}</td>
+                          <td><a href={`/reviews/${peer.slug}/`}>查看评测 →</a></td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              <h2>18. 常见问题（FAQ）</h2>
+              <ul>
+                <li><strong>Q：本站为什么没有给 {brand.name} 打综合性能分？</strong><br />A：因为当前尚未完成独立多时段实测，本站拒绝凭空虚构评分。</li>
+                <li><strong>Q：优惠码失效怎么办？</strong><br />A：优惠码受服务商活动周期影响，如结算页提示无效，请以官网最新公告为准并通过 <a href="/contact/">纠错入口</a> 通知本站更新。</li>
+              </ul>
+
+              <h2>19. 资料来源与更新时间</h2>
+              <p>资料来源：{brand.sourceNote} 最后核查日期：<strong>{brand.checkedAt}</strong>。</p>
+
+              <h2>20. 商业推广关系披露</h2>
+              <p>
+                本页面前往 {brand.name} 官网的链接包含联盟推广参数（<code>rel="nofollow sponsored noopener noreferrer"</code>）。若您通过链接注册或消费，本站可能获得推广佣金，但不会增加您的订阅费用。详情见 <a href="/disclosure/">商业推广披露</a>。
+              </p>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .review-hero {
+    background-color: rgba(15, 22, 35, 0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-hairline);
+    padding-block: 2.25rem;
+  }
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+  }
+  .review-hero h1 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    margin: 0 0 0.8rem;
+    color: #FFFFFF;
+  }
+  .hero-lead {
+    margin: 0 0 1.25rem;
+    max-width: 70ch;
+    color: var(--ink-secondary);
+    font-size: 1.02rem;
+  }
+  .hero-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .review-body {
+    padding-block: 2.5rem;
+  }
+  .review-body.has-toc {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .toc-box {
+    position: sticky;
+    top: 5.75rem;
+    padding: 1.1rem;
+    background-color: rgba(15, 22, 35, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    max-height: calc(100vh - 7.5rem);
+    overflow-y: auto;
+    font-size: 0.84rem;
+  }
+  .toc-box ul {
+    list-style: none;
+    margin: 0.7rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.42rem;
+  }
+  .toc-box a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+  }
+  .toc-box a:hover {
+    color: #34D399;
+    text-decoration: underline;
+  }
+  @media (max-width: 960px) {
+    .review-body.has-toc {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .toc-box {
+      position: static;
+      max-height: none;
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+{
+  "site_id": "jichangjingxuan-top",
+  "design_version": "V2.0.0",
+  "recorded_at": "2026-12-06T16:00:45+08:00",
+  "domain": "https://jichangjingxuan.top/",
+  "brand_name": "机场精选 (JICHANG JINGXUAN)",
+  "visual_concept": "Orbital Telemetry Atlas · 精密数字航图实验室（国际科技媒体 × 网络拓扑航图 × 数据实验室）",
+  "colors": {
+    "bg_paper": "#F3F5F8",
+    "bg_surface": "#FFFFFF",
+    "ink_primary": "#0D1B2A",
+    "accent_cobalt_teal": "#0B6E75",
+    "accent_signal": "#D95D24"
+  },
+  "navigation_level_1": ["首页", "机场推荐", "品牌档案", "套餐价格", "深度评测", "客户端", "网络技术", "知识库"]
+}

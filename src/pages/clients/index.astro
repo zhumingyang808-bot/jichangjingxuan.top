@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CLIENTS } from '@/data/clients';
+---
+
+<BaseLayout
+  title="2026 科学上网客户端大全：Windows/Mac/iOS/Android/软路由 12 款软件教程｜机场精选"
+  description="覆盖 Clash Verge Rev、Shadowrocket、v2rayN、v2rayNG、FlClash、Stash、Hiddify、Karing、Quantumult X、OpenClash、Mihomo 与 sing-box 的官方下载源与订阅导入步骤。"
+  canonicalPath="/clients/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端', url: '/clients/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">CLIENT HANDBOOKS · 12 APPS &amp; CORES</span>
+      <h1>2026 科学上网客户端大全：全平台 12 款代理软件与核心配置教程</h1>
+      <p class="lead">
+        购买机场订阅后，需配合本地客户端完成规则分流与节点切换。以下 12 份手册均标注官方开源仓库或应用商店入口，严格区分图形客户端与命令行核心，严禁从不明网盘下载修改版。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <div class="client-list">
+      {
+        CLIENTS.map((client, idx) => (
+          <article class="client-row">
+            <div class="client-num mono">{String(idx + 1).padStart(2, '0')}</div>
+            <div class="client-main">
+              <div class="client-top">
+                <h2 class="serif"><a href={`/clients/${client.slug}/`}>{client.name}</a></h2>
+                <span class="tag tag-ok">{client.status}</span>
+                <span class="tag">{client.core}</span>
+              </div>
+              <p class="client-desc">{client.summary}</p>
+              <p class="client-meta mono">
+                支持平台：{client.platforms.join(' / ')} · 支持协议：{client.protocols.join(', ')}
+              </p>
+            </div>
+            <div class="client-cta">
+              <a href={`/clients/${client.slug}/`} class="btn btn-ink">查看配置步骤 →</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.65rem;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+  .client-list {
+    border-top: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .client-row {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: 1.25rem;
+    padding: 1.35rem 1.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    align-items: center;
+  }
+  .client-num {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .client-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+  .client-top h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .client-top h2 a {
+    text-decoration: none;
+  }
+  .client-top h2 a:hover {
+    color: var(--accent-vermilion);
+    text-decoration: underline;
+  }
+  .client-desc {
+    margin: 0 0 0.45rem;
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+  }
+  .client-meta {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 780px) {
+    .client-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

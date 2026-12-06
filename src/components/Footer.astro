@@ -1,0 +1,146 @@
+---
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-title">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#162032" />
+          <polygon points="32,12 50,32 32,52 14,32" fill="none" stroke="#10B981" stroke-width="3.5" />
+          <circle cx="32" cy="32" r="6" fill="#10B981" />
+        </svg>
+        <span>{SITE_CONFIG.brandName}</span>
+        <span class="mono footer-en">{SITE_CONFIG.englishName}</span>
+      </div>
+      <p class="footer-tagline">2026 中文机场精选评测、固定套餐价格台账与科学上网知识平台</p>
+      <p class="footer-desc">
+        机场精选独立核查 30 家机场品牌资料、12 款代理客户端与 30 篇网络技术与排障专题，坚持数据来源透明、商业展示与客观评测分离。
+      </p>
+      <p class="footer-disclosure">
+        <strong>商业与推广披露：</strong>本站不设置全站唯一主推品牌。前六名商业展示顺位按项目配置固定排列，其余 24 家品牌使用固定种子（<code>{SITE_CONFIG.shuffleSeed}</code>）确定性随机排序，仅作目录展示，不代表客观性能排名。站内品牌注册链接含推广参数（<code>rel="nofollow sponsored noopener noreferrer"</code>），可能产生推广佣金，但不增加您的费用。
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>核心栏目与专题</h3>
+      <ul>
+        {
+          SITE_CONFIG.footerTopics.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3>透明度、合规与索引</h3>
+      <ul>
+        {
+          SITE_CONFIG.footerTrust.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span class="mono">© 2026 {SITE_CONFIG.brandName} · {SITE_CONFIG.englishName}</span>
+    <span>资料来源与核查日期均标明于各档案页；未标注实测的内容不代表本站已完成测速验证。</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 4.5rem;
+    background-color: #04070D;
+    color: var(--ink-primary);
+    padding-top: 3.25rem;
+    padding-bottom: 2.25rem;
+    border-top: 1px solid rgba(16, 185, 129, 0.35);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2.1fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .footer-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .footer-en {
+    font-size: 0.76rem;
+    color: #34D399;
+    letter-spacing: 0.06em;
+  }
+  .footer-tagline {
+    margin: 0 0 0.75rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    font-size: 0.95rem;
+  }
+  .footer-desc,
+  .footer-disclosure {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+    margin-block: 0.6rem;
+  }
+  .footer-brand code {
+    background: var(--bg-muted);
+    color: #A5B4FC;
+    padding: 0.1rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    border-radius: 5px;
+  }
+  .footer-col h3 {
+    font-size: 0.92rem;
+    margin: 0 0 0.85rem;
+    color: #FFFFFF;
+    letter-spacing: 0.04em;
+  }
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .footer-col a {
+    color: var(--ink-secondary);
+    text-decoration: none;
+    font-size: 0.88rem;
+  }
+  .footer-col a:hover {
+    color: #34D399;
+    text-decoration: underline;
+  }
+  .footer-bottom {
+    padding-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+</style>

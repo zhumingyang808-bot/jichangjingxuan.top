@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<BaseLayout
+  title="免责声明"
+  description="机场精选的内容参考边界、第三方服务风险与合规使用声明。"
+  canonicalPath="/disclaimer/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '免责声明', url: '/disclaimer/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">DISCLAIMER</span>
+      <h1 class="serif">免责声明</h1>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <h2>一、非官方运营方声明</h2>
+    <p>
+      {SITE_CONFIG.brandName}为独立第三方信息整理与网络技术科普站点，并非站内收录的任何机场服务商或代理客户端的官方运营主体。
+    </p>
+    <h2>二、资料时效性与风险提示</h2>
+    <ul>
+      <li>各品牌的套餐价格、流量配额、优惠码、节点可用性与退款政策均可能随时变动，请以各服务商官网结算页实时公示为准。</li>
+      <li>本站明确标注“暂未实测”的内容仅反映公开或提供资料的整理与技术分析，不构成对任何第三方服务连续性或速率的担保。</li>
+      <li>用户应自行评估跨境网络服务的使用风险，并严格遵守所在地适用法律法规。</li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin: 0.35rem 0 0; }
+</style>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const aiArticles = (await getCollection('wiki')).filter((a) => a.data.category === 'AI与流媒体');
+---
+
+<BaseLayout
+  title="2026 ChatGPT / Claude / Netflix 节点选择与流媒体解锁专题｜机场精选"
+  description="系统梳理 ChatGPT、Claude、Gemini、Cursor、Netflix、Disney+ 与 TikTok 的地区限制、节点固定防风控策略与 4K 流媒体流量估算。"
+  canonicalPath="/topics/ai-streaming-airport/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '知识库', url: '/wiki/' },
+    { name: 'AI 与流媒体专题', url: '/topics/ai-streaming-airport/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">TOPIC CLUSTER 03 // AI TOOLS &amp; STREAMING UNLOCK</span>
+      <h1>2026 ChatGPT / Claude / Netflix 节点与流媒体专题</h1>
+      <p class="lead">
+        <strong>Answer-First 结论：</strong>AI 工具（ChatGPT、Claude、Gemini、Cursor）的核心原则是<strong>避开香港出口 + 手动固定单一地区节点（日本/新加坡/美国）+ 关闭自动测速切换</strong>；流媒体（Netflix/Disney+/YouTube 4K）的核心原则是区分原生/DNS 解锁并预留充足月流量。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <h2 class="sec-h2">一、专题深度指南汇总（共 {aiArticles.length} 篇）</h2>
+    <div class="grid">
+      {
+        aiArticles.map((art) => (
+          <article class="card">
+            <div class="mono meta">
+              <span class="tag tag-cobalt">{art.data.category}</span>
+              <span>约 {art.data.readingMinutes} 分钟</span>
+            </div>
+            <h3><a href={`/wiki/${art.id}/`}>{art.data.title}</a></h3>
+            <p>{art.data.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="prose" style="margin-top: 2.5rem;">
+      <h2>二、高频场景直达入口</h2>
+      <ul>
+        <li><a href="/wiki/region-nodes-hk-tw-jp-sg-us-guide/">香港、台湾、日本、新加坡与美国节点地区选择口诀</a></li>
+        <li><a href="/clients/clash-verge-rev/">桌面端 Clash Verge Rev 配置 AI 独立策略组教程</a></li>
+        <li><a href="/recommend/">返回 2026 机场推荐指南查看全部 30 家档案 →</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: 2.25rem; border-bottom: 1px solid var(--border-hairline); background-color: rgba(15, 22, 35, 0.85); }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 0.35rem 0 0.7rem; color: #FFFFFF; }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 72ch; }
+  .sec-h2 { font-size: 1.38rem; margin: 0 0 1rem; color: #FFFFFF; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+  .card { background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md); padding: 1.25rem; }
+  .meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--ink-muted); margin-bottom: 0.5rem; }
+  .card h3 { margin: 0 0 0.45rem; font-size: 1.1rem; }
+  .card h3 a { text-decoration: none; color: #FFFFFF; }
+  .card h3 a:hover { color: #34D399; }
+  .card p { margin: 0; font-size: 0.88rem; color: var(--ink-secondary); }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+</style>

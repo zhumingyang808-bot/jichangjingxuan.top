@@ -1,0 +1,147 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CLIENTS, type ClientApp } from '@/data/clients';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client }
+  }));
+}
+
+interface Props {
+  client: ClientApp;
+}
+
+const { client } = Astro.props;
+
+const clientSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: client.name,
+    operatingSystem: client.platforms.join(', '),
+    applicationCategory: 'UtilitiesApplication',
+    description: client.summary,
+    url: client.officialRepo
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: `${client.name} 订阅导入与配置教程`,
+    description: client.summary,
+    step: client.steps.map((text, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      text
+    }))
+  }
+];
+---
+
+<BaseLayout
+  title={`${client.name} 安装与订阅导入教程`}
+  description={client.summary}
+  canonicalPath={`/clients/${client.slug}/`}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '客户端', url: '/clients/' },
+    { name: client.name, url: `/clients/${client.slug}/` }
+  ]}
+  jsonLd={clientSchemas}
+>
+  <section class="page-head">
+    <div class="container">
+      <div class="meta-line">
+        <span class="tag tag-ok">{client.status}</span>
+        <span class="tag">内核：{client.core}</span>
+        <span class="tag">{client.platforms.join(' / ')}</span>
+      </div>
+      <h1 class="serif">{client.name} 配置操作手册</h1>
+      <p class="lead">{client.summary}</p>
+      <p class="mono repo-line">
+        官方发布页：<a href={client.officialRepo} target="_blank" rel="noopener noreferrer">{client.officialRepo} ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <h2>一、支持协议与环境</h2>
+    <p>当前版本支持协议包括：<strong>{client.protocols.join('、')}</strong>，覆盖 {client.platforms.join('、')} 平台。</p>
+
+    <h2>二、标准安装与订阅导入步骤</h2>
+    <ol class="step-list">
+      {
+        client.steps.map((step, i) => (
+          <li>
+            <span class="step-badge mono">STEP {i + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2>三、常见故障与避坑提醒</h2>
+    <div class="callout">
+      <div class="callout-title">操作注意事项</div>
+      <ul style="margin:0.35rem 0 0; padding-left:1.2rem;">
+        {client.pitfalls.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+
+    <p>
+      尚未购买订阅？可前往 <a href="/ranking/">机场精选排行榜</a> 查看 Top 6 推荐，或使用 <a href="/pricing/">单 GB 成本计算器</a> 对比入门月付方案。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0 0 0.65rem;
+  }
+  .lead {
+    margin: 0 0 0.75rem;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+  .repo-line {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--accent-cobalt);
+  }
+  .step-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .step-list li {
+    display: grid;
+    grid-template-columns: 78px 1fr;
+    gap: 0.85rem;
+    padding: 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    align-items: start;
+  }
+  .step-badge {
+    background-color: var(--ink-primary);
+    color: var(--bg-paper);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 0.25rem 0.4rem;
+  }
+</style>

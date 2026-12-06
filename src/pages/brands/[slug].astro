@@ -1,0 +1,344 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { BRANDS, getUnitPricePerGb, type AirportBrand } from '@/data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand }
+  }));
+}
+
+interface Props {
+  brand: AirportBrand;
+}
+
+const { brand } = Astro.props;
+
+const alternatives = BRANDS.filter(
+  (b) => b.slug !== brand.slug && Math.abs(b.starterPriceCny - brand.starterPriceCny) <= 6
+).slice(0, 4);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${brand.name} 网络代理订阅服务`,
+  description: brand.tagline,
+  url: new URL(`/brands/${brand.slug}/`, SITE_CONFIG.domain).toString(),
+  offers: brand.plans.map((p) => ({
+    '@type': 'Offer',
+    name: p.name,
+    price: p.priceCny,
+    priceCurrency: 'CNY'
+  }))
+};
+---
+
+<BaseLayout
+  title={`${brand.name}品牌档案｜套餐价格、优惠码与资料核查`}
+  description={`${brand.name}基础品牌档案（展示序 #${brand.displayOrder}）：入门 ¥${brand.starterPriceCny}/${brand.billingType === '一次性不限时' ? '一次性' : '月'}，资料完整度 ${brand.completenessScore}%，查看套餐、优惠码及深度评测。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌档案', url: '/brands/' },
+    { name: brand.name, url: `/brands/${brand.slug}/` }
+  ]}
+  jsonLd={serviceSchema}
+>
+  <article class="dossier-page">
+    <header class="dossier-header">
+      <div class="container dossier-header-grid">
+        <div>
+          <div class="meta-line mono">
+            <span class="tag tag-cobalt">展示序 #{String(brand.displayOrder).padStart(2, '0')}（{brand.orderType}）</span>
+            <span class="tag">完整度：{brand.completenessLevel} ({brand.completenessScore}%)</span>
+            {brand.foundedYear && <span class="tag">开业：{brand.foundedYear}</span>}
+            <span class={`tag ${brand.factStatus === '官方/提供资料整理' ? 'tag-ok' : 'tag-warn'}`}>
+              {brand.factStatus}
+            </span>
+          </div>
+          <h1 class="serif">
+            {brand.name}
+            {brand.englishName && <span class="mono en-name"> / {brand.englishName}</span>}
+          </h1>
+          <p class="dossier-summary">{brand.tagline}</p>
+          <div style="margin-top:1rem;">
+            <a href={`/reviews/${brand.slug}/`} class="btn btn-ink">阅读 {brand.name} 20 维深度评测 →</a>
+          </div>
+        </div>
+
+        <aside class="dossier-cta-card">
+          <div class="cta-price mono">
+            ¥{brand.starterPriceCny}
+            <span>/{brand.billingType === '一次性不限时' ? '一次性不限时' : '月起'}</span>
+          </div>
+          <div class="cta-traffic mono">
+            基础流量：{brand.starterTrafficGb ? `${brand.starterTrafficGb} GB` : '待核查'} · 单价：{getUnitPricePerGb(brand.starterPriceCny, brand.starterTrafficGb)}
+          </div>
+          {
+            brand.couponCode ? (
+              <div class="coupon-box">
+                <span class="mono">优惠码：<strong>{brand.couponCode}</strong></span>
+                <button type="button" class="copy-btn" data-copy={brand.couponCode}>复制</button>
+              </div>
+            ) : (
+              <div class="coupon-box is-empty mono">当前暂无优惠码记录</div>
+            )
+          }
+          {brand.couponNote && <p class="coupon-note">{brand.couponNote}</p>}
+
+          <a
+            href={brand.affUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="btn btn-primary"
+            style="width:100%;"
+          >
+            前往 {brand.name} 官网注册 ↗
+          </a>
+          <p class="aff-note">
+            推广披露：此链接含推广参数（<code>rel="nofollow sponsored"</code>），本站可能获得佣金但不增加您的费用。
+          </p>
+        </aside>
+      </div>
+    </header>
+
+    <div class="container dossier-body">
+      <div class="dossier-main prose">
+        {
+          brand.conflictNote && (
+            <div class="callout">
+              <div class="callout-title">原始资料冲突 / 待确认说明</div>
+              <p style="margin:0;">{brand.conflictNote}</p>
+            </div>
+          )
+        }
+
+        <h2>一、套餐与价格明细</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>套餐名称</th>
+                <th>价格</th>
+                <th>计费周期</th>
+                <th>流量额度</th>
+                <th>单 GB 成本</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                brand.plans.map((plan) => (
+                  <tr>
+                    <td><strong>{plan.name}</strong></td>
+                    <td class="mono">¥{plan.priceCny}</td>
+                    <td>{plan.billingCycle}</td>
+                    <td class="mono">{plan.trafficGb ? `${plan.trafficGb} GB` : '待核查'}</td>
+                    <td class="mono">{getUnitPricePerGb(plan.priceCny, plan.trafficGb)}</td>
+                    <td>{plan.note ?? '—'}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h2>二、技术与节点档案</h2>
+        <ul>
+          <li><strong>协议资料：</strong>{brand.protocols.join('、')}</li>
+          <li><strong>线路架构：</strong>{brand.routeArchitecture}</li>
+          <li><strong>节点地区：</strong>{brand.regions}</li>
+          <li><strong>客户端兼容：</strong>{brand.clientCompatibility}</li>
+          <li><strong>AI 与流媒体：</strong>{brand.aiStreamingInfo}</li>
+          <li><strong>独立实测状态：</strong>{brand.speedTestStatus}</li>
+        </ul>
+
+        <h2>三、已知卖点与核查记录</h2>
+        <ul>
+          {brand.highlights.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>资料来源：{brand.sourceNote}（核查日期：{brand.checkedAt}）。完整 20 项分析请参阅 <a href={`/reviews/${brand.slug}/`}>{brand.name} 独立深度评测</a>。</p>
+      </div>
+
+      <aside class="dossier-sidebar">
+        <div class="side-box">
+          <h3 class="serif">同价位参考档案</h3>
+          <ul class="alt-list">
+            {
+              alternatives.map((alt) => (
+                <li>
+                  <a href={`/brands/${alt.slug}/`}>
+                    <strong>#{alt.displayOrder} {alt.name}</strong>
+                    <span class="mono">¥{alt.starterPriceCny} · {alt.starterTrafficGb ? `${alt.starterTrafficGb}GB` : '待核查'}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="side-box">
+          <h3 class="serif">延伸入口</h3>
+          <ul class="alt-list">
+            <li><a href={`/reviews/${brand.slug}/`}><strong>{brand.name} 深度评测</strong><span>20 维标准评测档案</span></a></li>
+            <li><a href="/pricing/"><strong>完整套餐价格表</strong><span>月付 / 年付 / 不限时</span></a></li>
+            <li><a href="/clients/"><strong>客户端配置手册</strong><span>Win / Mac / iOS / Android</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copy || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '已复制';
+        setTimeout(() => {
+          btn.textContent = '复制';
+        }, 1800);
+      } catch {
+        btn.textContent = code;
+      }
+    });
+  });
+</script>
+
+<style>
+  .dossier-header {
+    background-color: var(--bg-surface);
+    border-bottom: 2px solid var(--border-strong);
+    padding-block: 2.25rem;
+  }
+  .dossier-header-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.75rem;
+  }
+  .dossier-header h1 {
+    font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+    margin: 0 0 0.75rem;
+  }
+  .en-name {
+    font-size: 1.15rem;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .dossier-summary {
+    font-size: 1.02rem;
+    color: var(--ink-secondary);
+    margin: 0;
+  }
+  .dossier-cta-card {
+    background-color: var(--bg-paper);
+    border: 2px solid var(--border-strong);
+    padding: 1.25rem;
+  }
+  .cta-price {
+    font-size: 1.85rem;
+    font-weight: 700;
+  }
+  .cta-price span {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .cta-traffic {
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    margin: 0.35rem 0 0.9rem;
+  }
+  .coupon-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    background-color: var(--accent-cobalt-soft);
+    border: 1px solid #99F6E4;
+    color: var(--accent-cobalt);
+    margin-bottom: 0.75rem;
+    font-size: 0.86rem;
+  }
+  .coupon-box.is-empty {
+    background-color: var(--bg-muted);
+    border-color: var(--border-hairline);
+    color: var(--ink-muted);
+  }
+  .copy-btn {
+    border: 1px solid var(--accent-cobalt);
+    background: #FFFFFF;
+    color: var(--accent-cobalt);
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 0.25rem 0.55rem;
+    cursor: pointer;
+  }
+  .coupon-note {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin: -0.35rem 0 0.75rem;
+  }
+  .aff-note {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    margin: 0.65rem 0 0;
+    line-height: 1.5;
+  }
+  .dossier-body {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2.5rem;
+    padding-block: 2.5rem;
+    align-items: start;
+  }
+  .side-box {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    padding: 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+  .side-box h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+  .alt-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+  }
+  .alt-list a {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px dashed var(--border-hairline);
+  }
+  .alt-list a:hover strong {
+    color: var(--accent-vermilion);
+  }
+  .alt-list span {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 900px) {
+    .dossier-header-grid,
+    .dossier-body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

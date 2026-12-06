@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<BaseLayout
+  title="关于机场精选"
+  description="了解机场精选的定位、编辑原则与纠错方式。"
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '关于本站', url: '/about/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">ABOUT · JICHANG JINGXUAN</span>
+      <h1 class="serif">关于 {SITE_CONFIG.brandName}</h1>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <p>
+      <strong>{SITE_CONFIG.brandName}</strong>致力于用独立评测与数据透明的方式，解决中文用户在选择网络代理服务时面临的信息不对称问题：价格口径混乱、优惠码失效、教程过时、真假测速图混杂。
+    </p>
+    <h2>我们的三条编辑底线</h2>
+    <ol>
+      <li><strong>不伪造实测数据：</strong>未进行独立测速的条目绝不虚构延迟、下载速率或解锁截图。</li>
+      <li><strong>统一事实数据源：</strong>全站榜单、品牌档案与单 GB 计算器引用同一份结构化数据，避免同一品牌在不同页面出现价格矛盾。</li>
+      <li><strong>技术与知识并重：</strong>不仅提供品牌目录，也系统维护客户端配置与网络排障知识库，帮助用户真正用稳、用安全。</li>
+    </ol>
+    <p>若发现任何品牌价格变动、优惠码失效或链接异常，欢迎通过 <code>{SITE_CONFIG.email}</code> 反馈。</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0;
+  }
+</style>

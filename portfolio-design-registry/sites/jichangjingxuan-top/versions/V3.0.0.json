@@ -1,0 +1,17 @@
+{
+  "site_id": "jichangjingxuan-top",
+  "design_version": "V3.0.0",
+  "recorded_at": "2026-12-06T16:35:00+08:00",
+  "domain": "https://jichangjingxuan.top/",
+  "brand_name": "机场精选 (JICHANG JINGXUAN)",
+  "visual_concept": "Midnight Obsidian Glass Bento Command Stage（深空暗夜玻璃 Bento 舞台 × 居中沉浸式首屏 × 悬浮胶囊导航）",
+  "colors": {
+    "bg_paper": "#070B12",
+    "bg_surface": "#0F1623",
+    "ink_primary": "#F1F5F9",
+    "accent_emerald": "#10B981",
+    "accent_indigo": "#818CF8"
+  },
+  "compared_against": "jichangdaquan-online",
+  "similarity_score": 8
+}

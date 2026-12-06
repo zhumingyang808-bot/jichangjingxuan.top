@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const articles = (await getCollection('wiki')).sort(
+  (a, b) => new Date(b.data.updatedAt).getTime() - new Date(a.data.updatedAt).getTime()
+);
+
+const categories = ['全部', '入门基础', '协议与线路', '客户端与分流', 'AI与流媒体', '排障与安全'];
+---
+
+<BaseLayout
+  title="2026 科学上网知识库：30 篇机场入门、AI/流媒体解锁与故障排查全指南｜机场精选"
+  description="机场精选知识库提供 30 篇系统性科普与实操文章，覆盖机场与 VPN 区别、IEPL/IPLC 专线、VLESS/Hysteria2 协议、软路由、TUN 模式与 AI/流媒体节点选择。"
+  canonicalPath="/wiki/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '知识库', url: '/wiki/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">KNOWLEDGE HUB · {articles.length} IN-DEPTH GUIDES</span>
+      <h1>2026 科学上网知识库：{articles.length} 篇机场入门、线路协议与故障排查全指南</h1>
+      <p class="lead">
+        围绕基础概念、线路协议、客户端分流、AI/流媒体适配与常见故障排查建立的独立知识体系，每篇文章解决一个真实搜索问题。
+      </p>
+      <div class="cat-tabs" role="group" aria-label="知识库分类筛选">
+        {
+          categories.map((cat, idx) => (
+            <button type="button" class={`cat-btn ${idx === 0 ? 'is-active' : ''}`} data-cat={cat}>
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <ul class="wiki-index" id="wiki-list">
+      {
+        articles.map((article, index) => (
+          <li data-cat={article.data.category}>
+            <a href={`/wiki/${article.id}/`} class="wiki-item">
+              <span class="mono wiki-idx">{String(index + 1).padStart(2, '0')}</span>
+              <div class="wiki-content">
+                <div class="wiki-meta">
+                  <span class="tag tag-vermilion">{article.data.category}</span>
+                  <span class="mono">更新：{article.data.updatedAt}</span>
+                  <span class="mono">约 {article.data.readingMinutes} 分钟</span>
+                </div>
+                <h2 class="serif">{article.data.title}</h2>
+                <p>{article.data.description}</p>
+              </div>
+              <span class="mono wiki-arrow">阅读全文 →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  const catBtns = document.querySelectorAll<HTMLButtonElement>('.cat-btn');
+  const items = document.querySelectorAll<HTMLLIElement>('#wiki-list li');
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const target = btn.dataset.cat || '全部';
+      items.forEach((li) => {
+        li.hidden = target !== '全部' && li.dataset.cat !== target;
+      });
+    });
+  });
+</script>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.65rem;
+  }
+  .lead {
+    margin: 0 0 1.25rem;
+    color: var(--ink-secondary);
+    max-width: 64ch;
+  }
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cat-btn {
+    min-height: 38px;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-paper);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cat-btn.is-active {
+    background-color: var(--ink-primary);
+    color: var(--bg-paper);
+  }
+  .wiki-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .wiki-item {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    gap: 1.25rem;
+    padding: 1.35rem 1.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    text-decoration: none;
+    align-items: center;
+  }
+  .wiki-item:hover {
+    background-color: var(--accent-vermilion-soft);
+  }
+  .wiki-idx {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+  }
+  .wiki-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.4rem;
+  }
+  .wiki-content h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+  }
+  .wiki-content p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.93rem;
+  }
+  .wiki-arrow {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--accent-cobalt);
+    white-space: nowrap;
+  }
+  @media (max-width: 760px) {
+    .wiki-item {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+  }
+</style>

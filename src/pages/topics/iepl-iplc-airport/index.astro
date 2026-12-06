@@ -1,0 +1,124 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+
+const dedicatedBrands = BRANDS.filter(
+  (b) =>
+    b.routeArchitecture.includes('IEPL') ||
+    b.routeArchitecture.includes('专线') ||
+    b.tags.includes('IEPL 专线') ||
+    b.tags.includes('内网专线')
+);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'IEPL 和 IPLC 专线机场有什么本质区别？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'IPLC（国际私有租用线路）与 IEPL（国际以太网专线）均为运营商点对点内网传输通道，跨境段绕开普通公网国际拥塞出口；IEPL 在以太网封装与带宽弹性上更适合现代多节点转发。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '所有标称“专线机场”的节点都是 100% 专线吗？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '不一定。许多机场采用“BGP 中转 + 部分高端 IEPL 专线节点”混合架构，且专线节点常带有 1.5x–3x 流量倍率，购买前应核查套餐明细与倍率说明。'
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout
+  title="2026 专线机场推荐与 IEPL/IPLC 线路专题：架构原理与品牌档案对比｜机场精选"
+  description="聚合公开资料标注 IEPL/IPLC 或企业级内网专线的机场品牌档案，详解专线与 BGP 中转区别、晚高峰丢包控制、节点倍率计算与选购核查要点。"
+  canonicalPath="/topics/iepl-iplc-airport/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络技术', url: '/tech/' },
+    { name: 'IEPL/IPLC 专线机场专题', url: '/topics/iepl-iplc-airport/' }
+  ]}
+  jsonLd={faqSchema}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">TOPIC CLUSTER 01 // IEPL &amp; IPLC DEDICATED ROUTES</span>
+      <h1>2026 专线机场推荐与 IEPL/IPLC 线路专题</h1>
+      <p class="lead">
+        <strong>Answer-First 结论：</strong>IEPL/IPLC 专线机场的核心价值在于晚高峰（20:00–23:30）跨境段绕开公网国际出口拥塞，显著降低丢包率与延迟抖动。以下仅列出在原始公开资料中明确标注“IEPL 专线”或“企业级内网专线”的品牌，未标注者不作臆测归类。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <h2 class="sec-h2">一、公开资料标注专线架构的品牌档案（共 {dedicatedBrands.length} 家）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>入门月付</th>
+            <th>基础流量</th>
+            <th>单 GB 参考</th>
+            <th>公开线路说明</th>
+            <th>优惠码</th>
+            <th>直达</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            dedicatedBrands.map((b) => (
+              <tr>
+                <td class="mono">#{String(b.displayOrder).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                <td class="mono">¥{b.starterPriceCny}/月</td>
+                <td class="mono">{b.starterTrafficGb ? `${b.starterTrafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(b.starterPriceCny, b.starterTrafficGb)}</td>
+                <td>{b.routeArchitecture}</td>
+                <td class="mono">{b.couponCode ?? '暂无'}</td>
+                <td class="ops">
+                  <a href={`/reviews/${b.slug}/`}>深度评测</a>
+                  <a href={b.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go">官网 ↗</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top: 2.5rem;">
+      <h2>二、专线机场选购必查三项指标</h2>
+      <ol>
+        <li><strong>倍率与实际单 GB 成本：</strong>部分专线节点采用 1.5x–3x 计费倍率，请结合 <a href="/wiki/traffic-multiplier-and-billing-cycles/">流量倍率解析</a> 与 <a href="/pricing/">固定套餐价格台账</a> 复算真实消耗。</li>
+        <li><strong>本地入口运营商适配：</strong>确认入口是否覆盖电信、联通、移动三网优化，避免跨网绕路抵消专线优势。</li>
+        <li><strong>先月付验证晚高峰：</strong>本站当前标注均为公开资料整理，尚未完成独立实测；下单前务必参考 <a href="/wiki/speedtest-methodology-and-pitfalls/">晚高峰科学测速方法</a> 自行验证。</li>
+      </ol>
+
+      <h2>三、延伸专题与知识库内链</h2>
+      <ul>
+        <li><a href="/wiki/iepl-iplc-vs-bgp-transit/">IEPL/IPLC 专线、BGP 中转与直连机场完整技术对比</a></li>
+        <li><a href="/wiki/evening-peak-congestion-explained/">为什么白天很快、晚高峰卡顿？跨国拥塞原理</a></li>
+        <li><a href="/wiki/latency-packet-loss-jitter-explained/">延迟、丢包与抖动指标怎么看？</a></li>
+        <li><a href="/topics/onetime-unlimited-airport/">相关专题：不限时流量包与备用机场汇总 →</a></li>
+        <li><a href="/topics/cheap-monthly-airport/">相关专题：20 元以内高性价比月付机场汇总 →</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: 2.25rem; border-bottom: 1px solid var(--border-hairline); background-color: rgba(15, 22, 35, 0.85); }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 0.35rem 0 0.7rem; color: #FFFFFF; }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 72ch; }
+  .sec-h2 { font-size: 1.38rem; margin: 0 0 1rem; color: #FFFFFF; }
+  .ops { display: flex; gap: 0.65rem; white-space: nowrap; font-size: 0.85rem; font-weight: 600; }
+  .go { color: #34D399; text-decoration: none; }
+</style>

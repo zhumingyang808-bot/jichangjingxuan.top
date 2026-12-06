@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio Design Registry Schema",
+  "type": "object",
+  "required": ["schema_version", "registry_id", "updated_at", "sites", "aliases"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "registry_id": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "sites": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "site_id",
+          "domain",
+          "brand_name",
+          "positioning",
+          "recorded_at",
+          "updated_at",
+          "design_version",
+          "import_status",
+          "visual_concept",
+          "colors",
+          "typography",
+          "homepage",
+          "navigation",
+          "components",
+          "evidence",
+          "sync_status"
+        ],
+        "properties": {
+          "site_id": { "type": "string" },
+          "domain": {
+            "type": "object",
+            "required": ["canonical", "status", "aliases"],
+            "properties": {
+              "canonical": { "type": "string" },
+              "status": { "type": "string", "enum": ["confirmed", "pending"] },
+              "aliases": { "type": "array", "items": { "type": "string" } }
+            }
+          },
+          "brand_name": { "type": "string" },
+          "positioning": { "type": "string" },
+          "recorded_at": { "type": "string" },
+          "updated_at": { "type": "string" },
+          "design_version": { "type": "string" },
+          "import_status": { "type": "string" },
+          "visual_concept": { "type": "string" },
+          "brand_mood": { "type": "array", "items": { "type": "string" } },
+          "visual_metaphor": { "type": "string" },
+          "colors": { "type": "object" },
+          "typography": { "type": "object" },
+          "homepage": { "type": "object" },
+          "navigation": { "type": "object" },
+          "components": { "type": "object" },
+          "page_patterns": { "type": "object" },
+          "motion_language": { "type": "array", "items": { "type": "string" } },
+          "responsive_notes": { "type": "array", "items": { "type": "string" } },
+          "similarity_reviews": { "type": "array" },
+          "evidence": { "type": "array" },
+          "unknown_fields": { "type": "array", "items": { "type": "string" } },
+          "sync_status": { "type": "string" }
+        }
+      }
+    },
+    "aliases": { "type": "object" }
+  }
+}

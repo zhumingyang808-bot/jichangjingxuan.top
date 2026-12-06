@@ -1,0 +1,53 @@
+:root {
+  /* Midnight Obsidian Bento Stage — V3.0 (Radically distinct from light cream/paper directories) */
+  --bg-paper: #070B12;
+  --bg-surface: #0F1623;
+  --bg-muted: #162032;
+  --bg-elevated: #1B273D;
+  --bg-ink-panel: #04070D;
+
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #B6C3D6;
+  --ink-muted: #7D8FA8;
+  --ink-on-dark: #F8FAFC;
+
+  --border-hairline: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.34);
+
+  /* Electric Emerald + Luminous Indigo Signal */
+  --accent-vermilion: #10B981;
+  --accent-vermilion-dark: #059669;
+  --accent-vermilion-soft: rgba(16, 185, 129, 0.12);
+
+  --accent-cobalt: #818CF8;
+  --accent-cobalt-dark: #6366F1;
+  --accent-cobalt-soft: rgba(129, 140, 248, 0.14);
+
+  --status-ok: #34D399;
+  --status-ok-soft: rgba(16, 185, 129, 0.14);
+  --status-warn: #FBBF24;
+  --status-warn-soft: rgba(251, 191, 36, 0.14);
+
+  /* Typography — Modern Geometric Sans + Mono (No newspaper serifs) */
+  --font-serif: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Layout */
+  --container-max: 1320px;
+  --reading-max: 74ch;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+
+  /* Radii — Soft Bento Glass */
+  --radius-none: 0px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}

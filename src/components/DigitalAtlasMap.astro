@@ -1,0 +1,172 @@
+---
+// Original SVG Digital Atlas Network Topology Diagram (Conceptual Illustration — Not Live Speed Test)
+---
+
+<figure class="atlas-canvas" aria-label="数字航图网络拓扑概念示意图">
+  <div class="atlas-hud-top mono">
+    <span>ATLAS // TOPOLOGY MODEL</span>
+    <span class="atlas-badge">概念示意 · 非实时测速</span>
+  </div>
+
+  <svg viewBox="0 0 560 320" class="atlas-svg" role="img" aria-labelledby="atlas-svg-title">
+    <title id="atlas-svg-title">数字航图：国内入口经由中转/专线连接亚太与欧美落地节点的拓扑概念图</title>
+    <defs>
+      <pattern id="atlas-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+        <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E3349" stroke-width="0.7" />
+      </pattern>
+      <linearGradient id="route-teal" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38BDF8" />
+        <stop offset="100%" stop-color="#14B8A6" />
+      </linearGradient>
+      <linearGradient id="route-signal" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#F59E0B" />
+        <stop offset="100%" stop-color="#D95D24" />
+      </linearGradient>
+    </defs>
+
+    <!-- Background Blueprint Grid -->
+    <rect width="560" height="320" fill="#0D1B2A" />
+    <rect width="560" height="320" fill="url(#atlas-grid)" />
+
+    <!-- Meridian Arcs -->
+    <ellipse cx="280" cy="170" rx="240" ry="125" fill="none" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 4" />
+    <ellipse cx="280" cy="170" rx="150" ry="80" fill="none" stroke="#1E3A5F" stroke-width="0.9" />
+    <line x1="20" y1="170" x2="540" y2="170" stroke="#1E3A5F" stroke-width="0.8" />
+    <line x1="280" y1="20" x2="280" y2="300" stroke="#1E3A5F" stroke-width="0.8" />
+
+    <!-- Conceptual Route Paths -->
+    <!-- CN Entry -> HKG (IEPL Conceptual) -->
+    <path class="route-arc route-fast" d="M 110 190 Q 175 130 235 168" fill="none" stroke="url(#route-signal)" stroke-width="2.5" />
+    <!-- CN Entry -> TYO -->
+    <path class="route-arc route-med" d="M 110 190 Q 210 75 330 112" fill="none" stroke="url(#route-teal)" stroke-width="2" />
+    <!-- CN Entry -> SIN -->
+    <path class="route-arc route-med" d="M 110 190 Q 185 245 270 248" fill="none" stroke="url(#route-teal)" stroke-width="2" />
+    <!-- HKG -> LAX -->
+    <path class="route-arc route-slow" d="M 235 168 Q 360 118 478 140" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="5 4" />
+    <!-- SIN -> FRA -->
+    <path class="route-arc route-slow" d="M 270 248 Q 375 245 462 222" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="4 4" />
+
+    <!-- Nodes -->
+    <g class="atlas-node">
+      <circle cx="110" cy="190" r="9" fill="#D95D24" fill-opacity="0.25" />
+      <circle cx="110" cy="190" r="4.5" fill="#F8FAFC" stroke="#D95D24" stroke-width="2" />
+      <text x="64" y="214" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="700">CN-ENTRY</text>
+      <text x="64" y="227" fill="#94A3B8" font-family="sans-serif" font-size="10">本地入口 / BGP</text>
+    </g>
+
+    <g class="atlas-node">
+      <circle cx="235" cy="168" r="8" fill="#14B8A6" fill-opacity="0.25" />
+      <circle cx="235" cy="168" r="4" fill="#14B8A6" />
+      <text x="216" y="154" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="700">HKG</text>
+    </g>
+
+    <g class="atlas-node">
+      <circle cx="330" cy="112" r="7" fill="#38BDF8" fill-opacity="0.25" />
+      <circle cx="330" cy="112" r="3.8" fill="#38BDF8" />
+      <text x="340" y="110" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="700">TYO</text>
+      <text x="340" y="123" fill="#94A3B8" font-family="sans-serif" font-size="10">亚太 AI/流媒体</text>
+    </g>
+
+    <g class="atlas-node">
+      <circle cx="270" cy="248" r="7" fill="#14B8A6" fill-opacity="0.25" />
+      <circle cx="270" cy="248" r="3.8" fill="#14B8A6" />
+      <text x="282" y="252" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="700">SIN</text>
+    </g>
+
+    <g class="atlas-node">
+      <circle cx="478" cy="140" r="7" fill="#D95D24" fill-opacity="0.3" />
+      <circle cx="478" cy="140" r="3.8" fill="#D95D24" />
+      <text x="458" y="128" fill="#F8FAFC" font-family="monospace" font-size="11" font-weight="700">LAX / US</text>
+    </g>
+
+    <g class="atlas-node">
+      <circle cx="462" cy="222" r="6" fill="#94A3B8" fill-opacity="0.25" />
+      <circle cx="462" cy="222" r="3.5" fill="#CBD5E1" />
+      <text x="472" y="226" fill="#CBD5E1" font-family="monospace" font-size="11">FRA / EU</text>
+    </g>
+
+    <!-- Bottom Coordinate Axis Labels -->
+    <text x="16" y="306" fill="#64748B" font-family="monospace" font-size="10">LAT 22.3°N — 50.1°N · ROUTE ARCHITECTURE ATLAS</text>
+    <text x="422" y="306" fill="#64748B" font-family="monospace" font-size="10">IEPL / BGP / VLESS</text>
+  </svg>
+
+  <figcaption class="atlas-legend mono">
+    <span><i class="dot dot-signal"></i>专线/核心中转示意</span>
+    <span><i class="dot dot-teal"></i>亚太优化路径示意</span>
+    <span><i class="dot dot-muted"></i>欧美跨洋落地示意</span>
+  </figcaption>
+</figure>
+
+<style>
+  .atlas-canvas {
+    margin: 0;
+    border: 2px solid var(--border-strong);
+    background-color: #0D1B2A;
+    color: var(--ink-on-dark);
+    overflow: hidden;
+  }
+  .atlas-hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.74rem;
+    color: #94A3B8;
+    border-bottom: 1px solid #1E3349;
+  }
+  .atlas-badge {
+    color: #FCD34D;
+    border: 1px solid #334155;
+    padding: 0.1rem 0.45rem;
+    font-size: 0.7rem;
+  }
+  .atlas-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .route-fast {
+    stroke-dasharray: 8 5;
+    animation: atlasFlow 2.6s linear infinite;
+  }
+  .route-med {
+    stroke-dasharray: 6 6;
+    animation: atlasFlow 4s linear infinite;
+  }
+  @keyframes atlasFlow {
+    to {
+      stroke-dashoffset: -26;
+    }
+  }
+  .atlas-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.74rem;
+    color: #CBD5E1;
+    border-top: 1px solid #1E3349;
+    background-color: #09131F;
+  }
+  .atlas-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-signal { background-color: #D95D24; }
+  .dot-teal { background-color: #14B8A6; }
+  .dot-muted { background-color: #94A3B8; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .route-fast,
+    .route-med {
+      animation: none;
+    }
+  }
+</style>

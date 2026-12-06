@@ -1,0 +1,188 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('wiki');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const tocHeadings = headings.filter((h) => h.depth <= 3);
+const allArticles = await getCollection('wiki');
+const related = allArticles
+  .filter((a) => a.id !== article.id && a.data.category === article.data.category)
+  .slice(0, 4);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: article.data.publishedAt,
+  dateModified: article.data.updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.brandName
+  },
+  mainEntityOfPage: new URL(`/wiki/${article.id}/`, SITE_CONFIG.domain).toString()
+};
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  canonicalPath={`/wiki/${article.id}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '知识库', url: '/wiki/' },
+    { name: article.data.title, url: `/wiki/${article.id}/` }
+  ]}
+  jsonLd={articleSchema}
+>
+  <article>
+    <header class="article-head">
+      <div class="container">
+        <div class="article-meta">
+          <span class="tag tag-vermilion">{article.data.category}</span>
+          <span class="mono">发布：{article.data.publishedAt}</span>
+          <span class="mono">更新：{article.data.updatedAt}</span>
+          <span class="mono">预计阅读 {article.data.readingMinutes} 分钟</span>
+        </div>
+        <h1 class="serif">{article.data.title}</h1>
+        <p class="article-desc">{article.data.description}</p>
+      </div>
+    </header>
+
+    <div class="container article-layout">
+      <aside class="toc-aside" aria-label="文章目录">
+        <div class="toc-box">
+          <strong class="mono">本文目录</strong>
+          <ul>
+            {
+              tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+
+      <div class="prose article-prose">
+        <Content />
+
+        <div class="callout" style="margin-top: 2.5rem;">
+          <div class="callout-title">上下游专题与深度评测导航</div>
+          <p style="margin:0 0 0.5rem;">
+            想将技术知识转化为实际选型？可直达以下核心入口与前六名万字级深度评测：
+          </p>
+          <p style="margin:0; font-size:0.92rem;">
+            <a href="/recommend/">2026 机场推荐指南</a> ·
+            <a href="/pricing/">固定套餐价格台账</a> ·
+            <a href="/topics/iepl-iplc-airport/">IEPL/IPLC 专线专题</a> ·
+            <a href="/topics/onetime-unlimited-airport/">不限时备用专题</a> ·
+            <a href="/topics/ai-streaming-airport/">AI 与流媒体专题</a> ·
+            <a href="/topics/cheap-monthly-airport/">¥20以内月付专题</a> ·
+            <a href="/clients/">12 款客户端手册</a> ·
+            <a href="/reviews/kuaili/">快狸万字评测</a> ·
+            <a href="/reviews/jilianyun/">极连云万字评测</a>
+          </p>
+        </div>
+
+        {
+          related.length > 0 && (
+            <section class="related-section">
+              <h2 class="serif">同分类延伸阅读</h2>
+              <ul>
+                {related.map((item) => (
+                  <li>
+                    <a href={`/wiki/${item.id}/`}>{item.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+  .article-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    margin: 0 0 0.75rem;
+    max-width: 28ch;
+  }
+  .article-desc {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 66ch;
+    font-size: 1.05rem;
+  }
+  .article-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 3rem;
+    padding-block: 2.5rem;
+    align-items: start;
+  }
+  .toc-box {
+    position: sticky;
+    top: 6.5rem;
+    padding: 1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    font-size: 0.86rem;
+  }
+  .toc-box ul {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .toc-box li.depth-3 {
+    padding-left: 0.85rem;
+    font-size: 0.82rem;
+  }
+  .toc-box a {
+    text-decoration: none;
+    color: var(--ink-secondary);
+  }
+  .toc-box a:hover {
+    color: var(--accent-vermilion);
+    text-decoration: underline;
+  }
+  @media (max-width: 920px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .toc-box {
+      position: static;
+    }
+  }
+</style>

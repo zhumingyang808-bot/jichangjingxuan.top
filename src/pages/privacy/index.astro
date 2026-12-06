@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<BaseLayout
+  title="隐私政策"
+  description="机场精选的隐私保护说明与数据收集边界。"
+  canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '隐私政策', url: '/privacy/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">PRIVACY POLICY</span>
+      <h1 class="serif">隐私政策</h1>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <p><strong>最后更新日期：</strong>2026-12-06</p>
+    <h2>一、我们收集哪些信息？</h2>
+    <p>
+      {SITE_CONFIG.brandName}是一个纯静态内容与信息检索网站，<strong>不要求用户注册账号、不收集个人身份信息、不要求您提交任何机场订阅链接或密码</strong>。
+    </p>
+    <h2>二、第三方外链说明</h2>
+    <p>
+      当您点击本站的品牌官网或开源仓库链接离开本站后，目标网站的隐私政策与 Cookie 行为由对应第三方独立负责，本站无法控制第三方站点的数据处理行为。
+    </p>
+    <h2>三、联系我们</h2>
+    <p>如对本站隐私原则有任何疑问，请发邮件至 <code>{SITE_CONFIG.email}</code>。</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin: 0.35rem 0 0; }
+</style>

@@ -1,0 +1,312 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+
+const topSix = BRANDS.filter((b) => b.isTopSix);
+const remaining = BRANDS.filter((b) => !b.isTopSix);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '2026 年第一次买机场应该选月付还是年付？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '强烈建议先选最低月付套餐试水。不同城市、电信/联通/移动宽带在晚高峰的出口表现差异很大，月付可以把单次试错成本控制在 ¥12–¥25 之间。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '机场精选的推荐顺位是按网速排名的吗？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '不是。前 01–06 为固定商业展示顺序，07–30 为固定种子确定性随机排序；商业展示顺位与客观实测结论、品牌资料完整度完全分离。'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: '什么情况下适合买一次性不限时流量包？',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: '如果您每月用量低于 20GB，或需要一条主力月付之外的应急备用订阅，不限时流量包（如灵猫、光速云、U1S1）可以避免每月流量清零。'
+      }
+    }
+  ]
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026 机场推荐指南（30 家完整目录）',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.displayOrder,
+    name: b.name,
+    url: new URL(`/brands/${b.slug}/`, SITE_CONFIG.domain).toString()
+  }))
+};
+---
+
+<BaseLayout
+  title="2026 机场推荐指南：30 家稳定/性价比/不限时机场选型与商业顺位说明｜机场精选"
+  description="2026年12月更新：机场精选不设唯一主推品牌，透明展示固定前六名商业展示顺序与其余 24 家稳定随机目录，并按月付入门、不限时备用、AI/流媒体与大流量场景给出深度选型清单。"
+  canonicalPath="/recommend/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场推荐', url: '/recommend/' }
+  ]}
+  jsonLd={[itemListSchema, faqSchema]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">2026 AIRPORT SELECTION GUIDE // NO SINGLE PRIMARY BRAND</span>
+      <h1>2026 机场推荐指南：30 家稳定/性价比/不限时机场选型与商业顺位说明</h1>
+      <p class="lead">
+        本站不设置全站唯一主推机场。以下先按真实使用场景拆解选型维度，再完整展示固定前六名商业顺位（01–06）与固定种子确定性随机目录（07–30），每家均附独立档案与 20 维评测入口。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <div class="callout">
+      <div class="callout-title">阅读本页前请先了解三套独立体系</div>
+      <p style="margin:0; font-size:0.92rem;">
+        1. <strong>商业展示顺序：</strong>01–06 固定为快狸、极连云、光年梯、大佬云、光速云、暮光加速；07–30 使用固定种子（<code>{SITE_CONFIG.shuffleSeed}</code>）确定性排序。<br />
+        2. <strong>客观评测结论：</strong>当前 30 家品牌均暂未完成本站独立晚高峰测速，评测基于提供资料与技术架构分析。<br />
+        3. <strong>品牌资料完整度：</strong>反映公开参数（流量、协议、线路、开业年份等）是否完整，不代表网速快慢。
+      </p>
+    </div>
+
+    <!-- Rich Scenario Guide Cards -->
+    <h2 class="section-h2">一、四大高频使用场景选型参考</h2>
+    <div class="scenario-grid">
+      <article class="sc-card">
+        <span class="mono sc-tag">SCENARIO 01 · 新手月付试水</span>
+        <h3>预算 ¥20 以内入门月付</h3>
+        <p>初次使用代理或更换宽带后，优先用最低月付验证晚高峰连通性，不要直接锁死年付。</p>
+        <ul>
+          <li><a href="/brands/kuaili/">快狸</a>：¥12/月 100GB（码 <code>kl888</code>）</li>
+          <li><a href="/brands/zhuguangyun/">逐光云</a>：¥15/月 150GB（码 <code>kxy80</code>）</li>
+          <li><a href="/brands/guangsuyun/">光速云</a>：¥17/月 110GB</li>
+          <li><a href="/brands/jilianyun/">极连云</a> / <a href="/brands/guangnianti/">光年梯</a>：¥18/月（100GB / 110GB）</li>
+        </ul>
+      </article>
+
+      <article class="sc-card">
+        <span class="mono sc-tag">SCENARIO 02 · 低频与灾备</span>
+        <h3>一次性不限时流量包</h3>
+        <p>每月只查少量资料，或需要一条主力月付之外的应急备用线路，避免月底清零浪费。</p>
+        <ul>
+          <li><a href="/brands/lingmao/">灵猫</a>：¥100 一次性 100GB 不限时</li>
+          <li><a href="/brands/guangsuyun/">光速云</a>：¥147 斯诺克永久 247GB</li>
+          <li><a href="/brands/u1s1/">U1S1</a>：¥168 一次性 288GB 不限时</li>
+          <li><a href="/brands/xingdaomeng/">星岛梦</a>：资料标注支持不限时套餐</li>
+        </ul>
+      </article>
+
+      <article class="sc-card">
+        <span class="mono sc-tag">SCENARIO 03 · 专线与协议透明</span>
+        <h3>公开标注 IEPL/内网专线或 VLESS</h3>
+        <p>关注架构透明度的用户，可优先对比在公开资料中写明专线、协议或开业年份的品牌。</p>
+        <ul>
+          <li><a href="/brands/kuaili/">快狸</a>：2023 · VLESS · IEPL 专线 · 60+ 地区</li>
+          <li><a href="/brands/xingdaomeng/">星岛梦</a>：六年老牌 · 企业级内网专线</li>
+          <li><a href="/brands/weituyun/">唯兔云</a>：2020 老牌 · VLESS · 三网优化</li>
+          <li><a href="/brands/feimao/">飞猫</a>：2023 · IEPL 专线性价比小包</li>
+        </ul>
+      </article>
+
+      <article class="sc-card">
+        <span class="mono sc-tag">SCENARIO 04 · 重度流量消耗</span>
+        <h3>150GB–200GB 大流量月付</h3>
+        <p>高频 1080P/4K 流媒体、云端备份或远程开发团队，应重点核算每 GB 折算成本。</p>
+        <ul>
+          <li><a href="/brands/weifeng/">微风</a>：¥25/月 200GB（¥0.125/GB）</li>
+          <li><a href="/brands/kuajie/">跨界</a>：¥23.9/月 160GB（¥0.149/GB）</li>
+          <li><a href="/brands/shanyue/">闪越</a>：¥24/月 150GB（¥0.160/GB）</li>
+          <li><a href="/pricing/">查看全部 30 家单 GB 成本台账 →</a></li>
+        </ul>
+      </article>
+    </div>
+
+    <h2 class="section-h2">二、固定前六名商业展示顺序（01–06）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>入门价格</th>
+            <th>基础流量</th>
+            <th>单 GB 参考</th>
+            <th>优惠码</th>
+            <th>资料完整度</th>
+            <th>直达</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            topSix.map((brand) => (
+              <tr>
+                <td class="mono"><span class="tag tag-vermilion">#{String(brand.displayOrder).padStart(2, '0')}</span></td>
+                <td><strong><a href={`/brands/${brand.slug}/`}>{brand.name}</a></strong></td>
+                <td class="mono">¥{brand.starterPriceCny}/月</td>
+                <td class="mono">{brand.starterTrafficGb ? `${brand.starterTrafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(brand.starterPriceCny, brand.starterTrafficGb)}</td>
+                <td class="mono">{brand.couponCode ?? '暂无'}</td>
+                <td class="mono">{brand.completenessLevel} ({brand.completenessScore}%)</td>
+                <td class="ops">
+                  <a href={`/reviews/${brand.slug}/`}>评测</a>
+                  <a href={brand.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go-link">官网 ↗</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="section-h2">三、其余 24 家收录品牌（固定种子确定性随机顺位 07–30）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>目录序</th>
+            <th>品牌</th>
+            <th>计费方式</th>
+            <th>入门价格</th>
+            <th>基础流量</th>
+            <th>优惠码</th>
+            <th>资料完整度</th>
+            <th>直达</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            remaining.map((brand) => (
+              <tr>
+                <td class="mono">#{String(brand.displayOrder).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${brand.slug}/`}>{brand.name}</a></strong></td>
+                <td>{brand.billingType}</td>
+                <td class="mono">¥{brand.starterPriceCny}</td>
+                <td class="mono">{brand.starterTrafficGb ? `${brand.starterTrafficGb} GB` : '待核查'}</td>
+                <td class="mono">{brand.couponCode ?? '暂无'}</td>
+                <td class="mono">{brand.completenessLevel} ({brand.completenessScore}%)</td>
+                <td class="ops">
+                  <a href={`/reviews/${brand.slug}/`}>评测</a>
+                  <a href={brand.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go-link">官网 ↗</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Deep Editorial Buying Checklist & FAQ -->
+    <div class="prose" style="margin-top: 3rem;">
+      <h2>四、2026 选购机场避坑自查清单</h2>
+      <ol>
+        <li><strong>先核对本地宽带与晚高峰：</strong>电信、联通、移动三大运营商在不同省份的国际出口拥堵程度不同，切勿仅凭他人白天的测速截图做决定。</li>
+        <li><strong>区分“年付折算价”与“实际月付价”：</strong>如某套餐标示“¥8/月”但标注为轻量年付，实际需一次支付全年费用；请前往 <a href="/pricing/">套餐价格表</a> 核对真实计费周期。</li>
+        <li><strong>确认节点倍率与设备数限制：</strong>高倍率节点（如 2x、3x）会成倍消耗套餐流量，下单前务必在服务商面板查看说明。</li>
+        <li><strong>坚持“主力月付 + 备用不限时”双订阅：</strong>跨境办公或 AI 开发重度用户，建议搭配一条百元级不限时流量包防断网。</li>
+      </ol>
+
+      <h2>五、选型常见问题（FAQ）</h2>
+      <h3>1. 为什么机场精选不给 30 家品牌打“9.8 分 / 9.5 分”？</h3>
+      <p>因为目前 30 家品牌尚未完成本站统一条件下的晚高峰独立实测。在缺乏可复现测试数据的前提下给出精确小数评分属于误导读者，因此本站只展示可核查的资料完整度与公开参数。</p>
+      <h3>2. 购买后不知道怎么在手机或电脑上配置怎么办？</h3>
+      <p>请直接访问本站 <a href="/clients/">12 款代理客户端配置手册</a>，按 Windows、macOS、iOS、Android 或 OpenWrt 软路由选择对应教程，均附官方开源下载源与排障步骤。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+  .page-head h1 {
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.75rem;
+    color: #FFFFFF;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 70ch;
+  }
+  .section-h2 {
+    font-size: 1.4rem;
+    margin: 2.25rem 0 1rem;
+    color: #FFFFFF;
+  }
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .sc-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1.35rem;
+  }
+  .sc-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #34D399;
+  }
+  .sc-card h3 {
+    margin: 0.35rem 0 0.45rem;
+    font-size: 1.15rem;
+    color: #FFFFFF;
+  }
+  .sc-card p {
+    margin: 0 0 0.85rem;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+  .sc-card ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 0.88rem;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .sc-card a {
+    color: #34D399;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .sc-card a:hover {
+    text-decoration: underline;
+  }
+  .ops {
+    display: flex;
+    gap: 0.65rem;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .go-link {
+    color: #34D399;
+    text-decoration: none;
+  }
+  @media (max-width: 780px) {
+    .scenario-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

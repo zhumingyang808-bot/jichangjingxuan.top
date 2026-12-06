@@ -1,0 +1,154 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS } from '@/data/brands';
+import { CLIENTS } from '@/data/clients';
+
+const articles = await getCollection('wiki');
+
+const searchItems = [
+  ...BRANDS.map((b) => ({
+    type: '品牌档案',
+    title: `#${String(b.displayOrder).padStart(2, '0')} ${b.name}${b.englishName ? ` (${b.englishName})` : ''}`,
+    desc: `${b.tagline} 优惠码：${b.couponCode ?? '暂无'} · 资料完整度 ${b.completenessScore}%`,
+    url: `/brands/${b.slug}/`
+  })),
+  ...BRANDS.map((b) => ({
+    type: '深度评测',
+    title: `${b.name} 20 维独立深度评测`,
+    desc: `入门 ¥${b.starterPriceCny} · ${b.routeArchitecture}`,
+    url: `/reviews/${b.slug}/`
+  })),
+  ...CLIENTS.map((c) => ({
+    type: '客户端手册',
+    title: c.name,
+    desc: `${c.platforms.join(' / ')} · ${c.summary}`,
+    url: `/clients/${c.slug}/`
+  })),
+  ...articles.map((a) => ({
+    type: `知识库 · ${a.data.category}`,
+    title: a.data.title,
+    desc: a.data.description,
+    url: `/wiki/${a.id}/`
+  }))
+];
+---
+
+<BaseLayout
+  title="站内检索"
+  description="搜索机场精选全站收录的 30 家品牌档案、30 篇独立评测、客户端手册与知识库文章。"
+  canonicalPath="/search/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '站内检索', url: '/search/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">SEARCH INDEX // {searchItems.length} RECORDS</span>
+      <h1 class="serif">全站内容检索</h1>
+      <div class="search-box-wrap">
+        <label for="site-search-input" class="sr-only">输入关键词</label>
+        <input
+          type="search"
+          id="site-search-input"
+          placeholder="搜索品牌名、优惠码、Clash、sing-box、Mihomo、IEPL、倍率或报错排查…"
+          autofocus
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <p class="mono" id="search-summary">共索引 {searchItems.length} 条记录</p>
+    <ul class="search-results" id="search-results">
+      {
+        searchItems.map((item) => (
+          <li data-text={`${item.type} ${item.title} ${item.desc}`.toLowerCase()}>
+            <a href={item.url}>
+              <span class="tag tag-cobalt">{item.type}</span>
+              <h2 class="serif">{item.title}</h2>
+              <p>{item.desc}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('site-search-input') as HTMLInputElement;
+  const listItems = document.querySelectorAll<HTMLLIElement>('#search-results li');
+  const summary = document.getElementById('search-summary') as HTMLParagraphElement;
+
+  const params = new URLSearchParams(window.location.search);
+  const initialQ = params.get('q') || '';
+  if (initialQ) input.value = initialQ;
+
+  function runSearch() {
+    const q = input.value.trim().toLowerCase();
+    let count = 0;
+    listItems.forEach((li) => {
+      const match = !q || (li.dataset.text || '').includes(q);
+      li.hidden = !match;
+      if (match) count += 1;
+    });
+    summary.textContent = q ? `“${input.value}” 匹配到 ${count} 条结果` : `共索引 ${listItems.length} 条记录`;
+  }
+
+  input.addEventListener('input', runSearch);
+  runSearch();
+</script>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 1rem;
+  }
+  .search-box-wrap input {
+    width: 100%;
+    max-width: 640px;
+    min-height: 48px;
+    padding: 0.65rem 1rem;
+    font-size: 1rem;
+    border: 2px solid var(--border-strong);
+    background-color: var(--bg-paper);
+  }
+  .search-results {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .search-results li a {
+    display: block;
+    padding: 1.15rem 1.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    text-decoration: none;
+  }
+  .search-results li a:hover {
+    background-color: var(--accent-cobalt-soft);
+  }
+  .search-results h2 {
+    margin: 0.45rem 0 0.3rem;
+    font-size: 1.15rem;
+  }
+  .search-results p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.9rem;
+  }
+</style>

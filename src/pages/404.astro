@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="抱歉，您访问的页面不存在或已迁移。"
+  noindex={true}
+>
+  <section class="container" style="padding-block: 5rem; text-align: center;">
+    <span class="mono" style="font-size: 3.5rem; font-weight: 700; color: var(--accent-vermilion);">404</span>
+    <h1 class="serif" style="margin: 0.5rem 0 1rem;">未找到该页面或档案</h1>
+    <p style="color: var(--ink-secondary); max-width: 48ch; margin: 0 auto 2rem;">
+      您访问的链接可能已更改或拼写有误。您可以返回首页、查看 30 家品牌榜单或使用站内检索。
+    </p>
+    <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="/" class="btn btn-primary">返回首页</a>
+      <a href="/ranking/" class="btn btn-outline">查看排行榜</a>
+      <a href="/search/" class="btn btn-outline">站内搜索</a>
+    </div>
+  </section>
+</BaseLayout>

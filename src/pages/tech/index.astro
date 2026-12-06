@@ -1,0 +1,196 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const articles = await getCollection('wiki');
+const techArticles = articles.filter((a) =>
+  ['协议与线路', '客户端与分流', 'AI与流媒体'].includes(a.data.category)
+);
+---
+
+<BaseLayout
+  title="2026 机场网络技术专题：IEPL/IPLC 专线、VLESS/Hysteria2 协议与 DNS 分流架构｜机场精选"
+  description="机场精选网络技术专题中心：系统梳理跨境传输架构（IEPL/IPLC/BGP/直连）、主流代理协议对比、Mihomo 与 sing-box 核心差异、延迟丢包抖动指标及 AI/流媒体网络原理。"
+  canonicalPath="/tech/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网络技术', url: '/tech/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">NETWORK ARCHITECTURE · PROTOCOLS · ROUTING</span>
+      <h1>2026 机场网络技术专题：IEPL/IPLC 专线、VLESS/Hysteria2 协议与 DNS 分流架构</h1>
+      <p class="lead">
+        看懂底层传输链路与加密协议，才能穿透营销术语。本专题汇总线路架构对比表、协议特性矩阵及 {techArticles.length} 篇深度技术解析文章。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2.25rem;">
+    <h2 class="sec-h2">一、跨境传输线路架构对比矩阵</h2>
+    <div class="table-wrap" style="margin-bottom: 2.25rem;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>线路类型</th>
+            <th>跨境路径特征</th>
+            <th>晚高峰稳定性</th>
+            <th>常见成本/倍率</th>
+            <th>典型适用场景</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IEPL / IPLC 国际专线</strong></td>
+            <td>运营商点对点内网通道，跨境段绕开普通公网拥塞口</td>
+            <td>极高（低丢包、低抖动）</td>
+            <td>带宽成本高，部分节点设 1.5x–3x 倍率</td>
+            <td>跨境办公、SSH 开发、实时语音、晚高峰 4K</td>
+          </tr>
+          <tr>
+            <td><strong>BGP 多线国内中转</strong></td>
+            <td>国内三线 BGP 机房入口转发至海外落地 VPS</td>
+            <td>中高（取决于跨境段是否接入 CN2/9929）</td>
+            <td>性价比均衡，主流月付 ¥15–¥25 常见</td>
+            <td>日常浏览、AI 工具、1080P 流媒体</td>
+          </tr>
+          <tr>
+            <td><strong>公网直连（Direct）</strong></td>
+            <td>本地宽带经普通骨干网直连海外落地 IP</td>
+            <td>波动较大（易受晚高峰丢包影响）</td>
+            <td>成本最低，常出现 0.2x–0.5x 低倍率</td>
+            <td>低价下载、夜间离线同步、轻度备用</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h2">二、现代主流代理协议核心特性对比</h2>
+    <div class="table-wrap" style="margin-bottom: 2.5rem;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>协议名称</th>
+            <th>传输层</th>
+            <th>核心特征</th>
+            <th>客户端内核要求</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>VLESS (+ Reality / TLS)</strong></td>
+            <td>TCP / gRPC / WS</td>
+            <td>轻量无状态，去冗余加密，抗主动探测能力强</td>
+            <td>Xray-core / Mihomo / sing-box</td>
+          </tr>
+          <tr>
+            <td><strong>Trojan</strong></td>
+            <td>TCP (TLS 1.3)</td>
+            <td>高度模仿标准 HTTPS 握手与未授权回落</td>
+            <td>几乎所有现代客户端兼容</td>
+          </tr>
+          <tr>
+            <td><strong>Hysteria2</strong></td>
+            <td>UDP / QUIC</td>
+            <td>内置 Brutal 拥塞控制，弱网高丢包吞吐优异</td>
+            <td>Mihomo / sing-box / Shadowrocket 新版</td>
+          </tr>
+          <tr>
+            <td><strong>Shadowsocks (2022)</strong></td>
+            <td>TCP / UDP</td>
+            <td>极低 CPU 开销，多用于内网专线（IEPL）承载</td>
+            <td>全平台广泛兼容（SS-2022 需新内核）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-h2">三、全部网络技术深度文章（共 {techArticles.length} 篇）</h2>
+    <div class="tech-grid">
+      {
+        techArticles.map((art) => (
+          <article class="tech-card">
+            <div class="mono tech-meta">
+              <span class="tag tag-cobalt">{art.data.category}</span>
+              <span>约 {art.data.readingMinutes} 分钟</span>
+            </div>
+            <h3><a href={`/wiki/${art.id}/`}>{art.data.title}</a></h3>
+            <p>{art.data.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+  .page-head h1 {
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.7rem;
+    color: #FFFFFF;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 70ch;
+  }
+  .sec-h2 {
+    margin: 0 0 1rem;
+    font-size: 1.4rem;
+    color: #FFFFFF;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .tech-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+  }
+  .tech-card:hover {
+    border-color: rgba(16, 185, 129, 0.45);
+  }
+  .tech-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.55rem;
+  }
+  .tech-card h3 {
+    margin: 0 0 0.45rem;
+    font-size: 1.06rem;
+    line-height: 1.4;
+  }
+  .tech-card h3 a {
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+  .tech-card h3 a:hover {
+    color: #34D399;
+  }
+  .tech-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+  @media (max-width: 960px) {
+    .tech-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

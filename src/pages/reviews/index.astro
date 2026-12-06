@@ -1,0 +1,137 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+---
+
+<BaseLayout
+  title="2026 机场独立深度评测：30 家机场 20 维优缺点、线路与风险分析｜机场精选"
+  description="机场精选为全部 30 家收录品牌建立 20 维标准结构独立评测，严格区分商业展示顺序、客观评测结论与品牌资料完整度。"
+  canonicalPath="/reviews/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '深度评测', url: '/reviews/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">INDEPENDENT REVIEWS // 20-POINT STANDARD</span>
+      <h1>2026 机场独立深度评测：30 家机场 20 维优缺点、线路与风险分析</h1>
+      <p class="lead">
+        每篇独立评测均按 20 项统一框架撰写，包含套餐倍率、线路架构、协议兼容、AI/流媒体、优缺点、适用与不适用人群、竞品对比及推广披露。无实测数据的品牌均明确标注“暂未实测”。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <div class="review-grid">
+      {
+        BRANDS.map((brand) => (
+          <article class="review-card">
+            <div class="review-top mono">
+              <span>#{String(brand.displayOrder).padStart(2, '0')} · {brand.orderType}</span>
+              <span class="tag">资料完整度 {brand.completenessScore}%</span>
+            </div>
+            <h2 class="serif">
+              <a href={`/reviews/${brand.slug}/`}>{brand.name} 深度评测</a>
+            </h2>
+            <p class="review-desc">{brand.tagline}</p>
+            <div class="review-meta mono">
+              <span>入门：¥{brand.starterPriceCny}/{brand.billingType === '一次性不限时' ? '一次性' : '月'}</span>
+              <span>单价：{getUnitPricePerGb(brand.starterPriceCny, brand.starterTrafficGb)}</span>
+              <span>实测：暂未实测</span>
+            </div>
+            <div class="review-foot">
+              <a href={`/reviews/${brand.slug}/`} class="btn btn-ink">阅读 20 维深度评测 →</a>
+              <a href={`/brands/${brand.slug}/`} class="btn btn-outline">基础档案</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+  .page-head h1 {
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.65rem;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 68ch;
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .review-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--accent-cobalt);
+    padding: 1.35rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .review-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.55rem;
+  }
+  .review-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  .review-card h2 a {
+    text-decoration: none;
+  }
+  .review-card h2 a:hover {
+    color: var(--accent-vermilion);
+    text-decoration: underline;
+  }
+  .review-desc {
+    margin: 0 0 0.85rem;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+  .review-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border-hairline);
+    margin: auto 0 1rem;
+  }
+  .review-foot {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .review-foot .btn {
+    min-height: 38px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 780px) {
+    .review-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,87 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+
+const budgetBrands = BRANDS.filter(
+  (b) => b.billingType === '月付' && b.starterPriceCny <= 20
+);
+---
+
+<BaseLayout
+  title="2026 便宜高性价比月付机场专题（¥20 以内完整台账）｜机场精选"
+  description="汇总 2026 年月付入门价格在 ¥20 元以内的机场品牌（含快狸、逐光云、光速云、极连云、光年梯、环球梯、大佬云等），公开流量配额、单 GB 成本与优惠码。"
+  canonicalPath="/topics/cheap-monthly-airport/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐价格', url: '/pricing/' },
+    { name: '20元以内月付机场专题', url: '/topics/cheap-monthly-airport/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">TOPIC CLUSTER 04 // BUDGET MONTHLY PLANS (&lt;= ¥20/MO)</span>
+      <h1>2026 便宜高性价比月付机场专题（¥20 以内完整台账）</h1>
+      <p class="lead">
+        <strong>Answer-First 结论：</strong>本站收录的 30 家机场中，共有 <strong>{budgetBrands.length} 家</strong>提供 ¥20 元以内的实际月付入门套餐（已剔除年付折算价），单 GB 成本最低可至 ¥0.100–¥0.120，非常适合新手低成本试水本地宽带。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <h2 class="sec-h2">一、¥20 以内实际月付入门品牌列表（共 {budgetBrands.length} 家）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>品牌</th>
+            <th>月付入门价</th>
+            <th>月流量</th>
+            <th>单 GB 成本</th>
+            <th>优惠码</th>
+            <th>资料完整度</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            budgetBrands.map((b) => (
+              <tr>
+                <td class="mono">#{String(b.displayOrder).padStart(2, '0')}</td>
+                <td><strong><a href={`/brands/${b.slug}/`}>{b.name}</a></strong></td>
+                <td class="mono">¥{b.starterPriceCny}/月</td>
+                <td class="mono">{b.starterTrafficGb ? `${b.starterTrafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(b.starterPriceCny, b.starterTrafficGb)}</td>
+                <td class="mono">{b.couponCode ?? '暂无'}</td>
+                <td class="mono">{b.completenessLevel} ({b.completenessScore}%)</td>
+                <td class="ops">
+                  <a href={`/reviews/${b.slug}/`}>深度评测</a>
+                  <a href={b.affUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="go">官网 ↗</a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose" style="margin-top: 2.5rem;">
+      <h2>二、低价月付机场避坑指南</h2>
+      <ul>
+        <li><strong>确认不是年付折算：</strong>部分套餐宣传“¥8/月”实为轻量年付，本表仅统计可按单月实际购买的套餐。</li>
+        <li><strong>关注晚高峰丢包与倍率：</strong>预算有限时优先用一个月小包验证本地电信/联通/移动晚高峰表现，详见 <a href="/wiki/how-to-choose-first-airport-plan/">新手挑选第一家机场完整清单</a>。</li>
+        <li><a href="/pricing/">查看全部 30 家月付/年付/不限时完整价格台账 →</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head { padding-block: 2.25rem; border-bottom: 1px solid var(--border-hairline); background-color: rgba(15, 22, 35, 0.85); }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.7rem, 3vw, 2.35rem); margin: 0.35rem 0 0.7rem; color: #FFFFFF; }
+  .lead { margin: 0; color: var(--ink-secondary); max-width: 72ch; }
+  .sec-h2 { font-size: 1.38rem; margin: 0 0 1rem; color: #FFFFFF; }
+  .ops { display: flex; gap: 0.65rem; white-space: nowrap; font-size: 0.85rem; font-weight: 600; }
+  .go { color: #34D399; text-decoration: none; }
+</style>

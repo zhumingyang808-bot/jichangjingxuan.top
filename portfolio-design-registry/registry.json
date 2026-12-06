@@ -1,0 +1,133 @@
+{
+  "schema_version": "2.0",
+  "registry_id": "portfolio-design-registry",
+  "updated_at": "2026-12-06T16:35:00+08:00",
+  "sites": {
+    "jichangdaquan-online": {
+      "site_id": "jichangdaquan-online",
+      "domain": {
+        "canonical": "https://jichangdaquan.online/",
+        "status": "confirmed",
+        "aliases": []
+      },
+      "brand_name": "机场大全",
+      "positioning": "机场品牌资料、套餐价格、线路信息与独立评测的综合索引平台",
+      "recorded_at": "2026-12-06",
+      "updated_at": "2026-12-06T16:35:00+08:00",
+      "design_version": "V1.1",
+      "import_status": "partial",
+      "visual_concept": "浅暖宣纸编辑目录 × 左标题右航线卡分栏",
+      "brand_mood": ["纸质档案", "浅色克制", "杂志目录"],
+      "visual_metaphor": "纸本索引目录",
+      "colors": {
+        "primary": ["#1A1A1A"],
+        "secondary": ["#C83E2B"],
+        "accent": ["#C83E2B"],
+        "background": ["#F6F4EE", "#FFFFFF"],
+        "text": ["#1A1A1A", "#555555"],
+        "usage_ratio": "浅暖纸白为主 + 墨黑衬线字 + 朱红点缀"
+      },
+      "typography": {
+        "display": "Serif (中文宋体/衬线大标题)",
+        "body": "Sans-serif",
+        "mono": "Monospace"
+      },
+      "homepage": {
+        "hero_pattern": "左大标题+搜索框 / 右白底档案规格与航线图卡",
+        "section_order": ["顶部 5 栏导航 + 刊号细条", "左右分栏 Hero"],
+        "layout_pattern": "浅色纸面编辑左右分栏"
+      },
+      "navigation": {
+        "model": "全宽顶部平铺导航（00首页–04选型专题 + INDEX搜索）",
+        "level_1": ["首页", "品牌目录", "知识库", "深度评测", "选型专题"],
+        "level_2_groups": [],
+        "mobile_pattern": null
+      },
+      "components": {
+        "article_card": null,
+        "brand_card": "直角细边框档案卡",
+        "pricing": null,
+        "ranking": null,
+        "data_visualization": "右栏小型白底折线航线图"
+      },
+      "evidence": [
+        { "field": "homepage", "source": "user_uploaded_screenshot (jichangdaquan.online)", "status": "observed", "confidence": "high" }
+      ],
+      "unknown_fields": ["mobile_pattern", "motion_language"],
+      "sync_status": "LOCAL_ONLY"
+    },
+    "jichangjingxuan-top": {
+      "site_id": "jichangjingxuan-top",
+      "domain": {
+        "canonical": "https://jichangjingxuan.top/",
+        "status": "confirmed",
+        "aliases": []
+      },
+      "brand_name": "机场精选",
+      "positioning": "2026 中文机场精选推荐、30 家独立评测、固定套餐价格台账与科学上网知识平台",
+      "recorded_at": "2026-12-06",
+      "updated_at": "2026-12-06T16:35:00+08:00",
+      "design_version": "V3.0.0",
+      "import_status": "imported",
+      "visual_concept": "Midnight Obsidian Glass Bento Command Stage（深空暗夜玻璃 Bento 舞台）",
+      "brand_mood": ["深空科技", "现代精密", "高对比清晰", "透明数据"],
+      "visual_metaphor": "暗夜指挥台与非对称 Bento 数据网格",
+      "colors": {
+        "primary": ["#10B981"],
+        "secondary": ["#818CF8", "#0F1623"],
+        "accent": ["#10B981", "#818CF8"],
+        "background": ["#070B12", "#0F1623", "#162032"],
+        "text": ["#F1F5F9", "#B6C3D6", "#7D8FA8"],
+        "usage_ratio": "深空曜石黑背景 65% / 深灰玻璃面板 25% / 翡翠绿 6% / 靛紫信号 4%"
+      },
+      "typography": {
+        "display": "Geometric Sans-serif (无衬线粗体渐变主标)",
+        "body": "PingFang SC, Noto Sans SC, Microsoft YaHei, system-ui, sans-serif",
+        "mono": "JetBrains Mono, SFMono-Regular, Consolas, monospace"
+      },
+      "homepage": {
+        "hero_pattern": "居中大标题宣言 + 居中命令搜索条 + 下方非对称三区 Bento 舞台（彻底去除左文右图分栏）",
+        "section_order": [
+          "悬浮毛玻璃胶囊导航栏 (8 项一级导航)",
+          "居中 SEO 大标题 + 命令检索 + 快捷标签",
+          "非对称三区 Bento 舞台 (Top 6 固定顺位 + 固定价格速览 + 三套评估体系)",
+          "其余 24 家固定种子品牌数据库表",
+          "独立评测 + 12 款客户端 + 网络技术三栏玻璃卡",
+          "新手 4 步上手路径",
+          "最新知识库文章 (30 篇)",
+          "资料更新日志与透明度披露"
+        ],
+        "layout_pattern": "Centered Statement + Asymmetric Glass Bento Stage"
+      },
+      "navigation": {
+        "model": "居中悬浮半透明毛玻璃胶囊导航（Pill Bar）",
+        "level_1": ["首页", "机场推荐", "品牌档案", "套餐价格", "深度评测", "客户端", "网络技术", "知识库"],
+        "level_2_groups": ["30 家品牌档案", "30 篇深度评测", "12 款客户端手册", "30 篇知识库专题"],
+        "mobile_pattern": "紧凑胶囊顶栏 + 2 列暗色玻璃抽屉"
+      },
+      "components": {
+        "article_card": "圆角暗色玻璃 Bento 卡片",
+        "brand_card": "翡翠绿高亮边 Bento 档案卡",
+        "pricing": "月付/年付轻量/不限时固定完整直出台账",
+        "ranking": "三套独立概念分离表",
+        "data_visualization": "Bento 指标快览与单 GB 成本复算表"
+      },
+      "similarity_reviews": [
+        {
+          "reviewed_at": "2026-12-06",
+          "compared_site_id": "jichangdaquan-online",
+          "similarity_score": 8,
+          "verdict": "差异显著（0–29 通过）：深空暗夜 vs 浅暖宣纸、悬浮胶囊导航 vs 全宽报纸栏、居中 Bento 舞台 vs 左文右航线图分栏、无衬线渐变标题 vs 宋体衬线大标、圆角玻璃容器 vs 直角细线纸框。"
+        }
+      ],
+      "evidence": [
+        { "field": "colors", "source": "src/styles/tokens.css", "status": "observed", "confidence": "high" },
+        { "field": "homepage", "source": "src/pages/index.astro", "status": "observed", "confidence": "high" },
+        { "field": "navigation", "source": "src/components/Masthead.astro", "status": "observed", "confidence": "high" }
+      ],
+      "unknown_fields": [],
+      "sync_status": "GLOBAL_SYNC_PENDING"
+    }
+  },
+  "aliases": {}
+}

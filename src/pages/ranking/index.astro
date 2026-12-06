@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+---
+
+<BaseLayout
+  title="机场商业展示顺序目录（归档页）"
+  description="机场精选完整 30 家机场商业展示顺序与固定随机种子目录，主推荐入口请访问 /recommend/。"
+  canonicalPath="/recommend/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '机场推荐', url: '/recommend/' }
+  ]}
+>
+  <section class="container" style="padding-block: 2.5rem;">
+    <h1 class="serif">30 家机场展示顺序总表</h1>
+    <p style="color:var(--ink-secondary);">
+      本页已归并至 <a href="/recommend/"><strong>机场推荐指南 (/recommend/)</strong></a>，以下保留完整 30 家索引以兼容历史访问路径。
+    </p>
+    <div class="table-wrap" style="margin-top:1.5rem;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>展示序</th>
+            <th>顺序类型</th>
+            <th>品牌</th>
+            <th>入门价格</th>
+            <th>流量</th>
+            <th>单 GB 参考</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            BRANDS.map((brand) => (
+              <tr>
+                <td class="mono">#{String(brand.displayOrder).padStart(2, '0')}</td>
+                <td>{brand.orderType}</td>
+                <td><a href={`/brands/${brand.slug}/`}><strong>{brand.name}</strong></a></td>
+                <td class="mono">¥{brand.starterPriceCny}</td>
+                <td class="mono">{brand.starterTrafficGb ? `${brand.starterTrafficGb} GB` : '待核查'}</td>
+                <td class="mono">{getUnitPricePerGb(brand.starterPriceCny, brand.starterTrafficGb)}</td>
+                <td><a href={`/reviews/${brand.slug}/`}>深度评测 →</a></td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mono" style="margin-top:1rem; font-size:0.8rem; color:var(--ink-muted);">
+      随机种子：{SITE_CONFIG.shuffleSeed}
+    </p>
+  </section>
+</BaseLayout>

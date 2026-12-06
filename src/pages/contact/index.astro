@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<BaseLayout
+  title="联系我们与资料纠错"
+  description="向机场精选编辑部提交价格变动、优惠码失效、资料冲突核实或技术文章纠错。"
+  canonicalPath="/contact/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '联系我们', url: '/contact/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">CONTACT &amp; CORRECTIONS</span>
+      <h1 class="serif">联系编辑部与资料纠错</h1>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block: 2.25rem;">
+    <p>
+      如果您发现站内收录的任何机场价格已调整、优惠码已失效、官方客户端仓库迁移或技术描述有误，欢迎通过电子邮件联系我们：
+    </p>
+    <div class="callout">
+      <div class="callout-title">编辑部联系邮箱</div>
+      <p class="mono" style="margin:0; font-size:1.05rem;">{SITE_CONFIG.email}</p>
+    </div>
+    <p>
+      <strong>安全提醒：</strong>提交纠错或反馈时，<strong>切勿</strong>在邮件中附带您的个人机场订阅链接、账号密码或支付凭证。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 2px solid var(--border-strong);
+    background-color: var(--bg-surface);
+  }
+  .kicker { font-size: 0.78rem; font-weight: 700; color: var(--accent-cobalt); }
+  .page-head h1 { font-size: clamp(1.75rem, 3vw, 2.35rem); margin: 0.35rem 0 0; }
+</style>

@@ -1,0 +1,168 @@
+---
+import { SITE_CONFIG } from '@/data/site';
+import Masthead from '@/components/Masthead.astro';
+import Footer from '@/components/Footer.astro';
+import HeatwaveBg from '@/components/HeatwaveBg.astro';
+import '@/styles/global.css';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = SITE_CONFIG.description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  ogType = 'website',
+  breadcrumbs = [],
+  jsonLd
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.domain).toString();
+const fullTitle = title.includes(SITE_CONFIG.brandName) ? title : `${title}｜${SITE_CONFIG.brandName}`;
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: new URL(item.url, SITE_CONFIG.domain).toString()
+        }))
+      }
+    : null;
+
+const schemas: Record<string, unknown>[] = [];
+if (breadcrumbSchema) schemas.push(breadcrumbSchema);
+if (Array.isArray(jsonLd)) {
+  schemas.push(...jsonLd);
+} else if (jsonLd) {
+  schemas.push(jsonLd);
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:locale" content="zh_CN" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {
+      schemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <HeatwaveBg
+      colors={['#4a3a9c', '#8eb2ea', '#6e8c3c', '#d6f2ef', '#f2d48c']}
+      source="bottom"
+      spacing={1}
+      spread={1.15}
+      heat={1}
+      speed={0.95}
+      fade={0.18}
+      opacity={0.72}
+      mouseInteraction={true}
+      clickWave={true}
+    />
+    <a class="skip-link" href="#main-content">跳至主要内容</a>
+    <Masthead />
+    <main id="main-content">
+      {
+        breadcrumbs.length > 0 && (
+          <nav class="breadcrumb-bar" aria-label="面包屑导航">
+            <div class="container">
+              <ol class="breadcrumb-list">
+                {breadcrumbs.map((crumb, index) => (
+                  <li>
+                    {index < breadcrumbs.length - 1 ? (
+                      <a href={crumb.url}>{crumb.name}</a>
+                    ) : (
+                      <span aria-current="page">{crumb.name}</span>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </nav>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    background: var(--ink-primary);
+    color: var(--bg-paper);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+  .breadcrumb-bar {
+    border-bottom: 1px solid var(--border-hairline);
+    background-color: var(--bg-paper);
+    padding-block: 0.6rem;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+  }
+  .breadcrumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .breadcrumb-list li + li::before {
+    content: '/';
+    margin-right: 0.4rem;
+    color: var(--border-hairline);
+  }
+  .breadcrumb-list a {
+    text-decoration: none;
+  }
+  .breadcrumb-list a:hover {
+    color: var(--accent-vermilion);
+    text-decoration: underline;
+  }
+</style>

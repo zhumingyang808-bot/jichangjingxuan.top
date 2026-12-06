@@ -1,0 +1,183 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { BRANDS, getUnitPricePerGb } from '@/data/brands';
+---
+
+<BaseLayout
+  title="2026 机场品牌档案库：30 家机场官网入口、优惠码与资料完整度速查｜机场精选"
+  description="机场精选完整建档 30 家机场品牌，集中展示入门套餐、优惠码、协议线路资料、资料完整度与 20 维独立深度评测入口。"
+  canonicalPath="/brands/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌档案', url: '/brands/' }
+  ]}
+>
+  <section class="page-head">
+    <div class="container">
+      <span class="mono kicker">BRAND DATABASE · 30 PROFILES · SEED {SITE_CONFIG.shuffleSeed}</span>
+      <h1>2026 机场品牌档案库：30 家机场官网入口、优惠码与资料完整度速查</h1>
+      <p class="lead">
+        01–06 为固定商业展示顺位，07–30 为固定随机种子（<code>{SITE_CONFIG.shuffleSeed}</code>）确定性排序。每家品牌均独立建档并核算资料完整度，点击可进入基础档案或 20 维深度评测。
+      </p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-block: 2rem;">
+    <div class="dossier-grid">
+      {
+        BRANDS.map((brand) => (
+          <article class={`dossier-card ${brand.isTopSix ? 'is-top6' : ''}`}>
+            <div class="dossier-top">
+              <span class="mono dossier-num">#{String(brand.displayOrder).padStart(2, '0')}</span>
+              <span class="tag">完整度 {brand.completenessScore}%</span>
+              <span class={`tag ${brand.factStatus === '官方/提供资料整理' ? 'tag-ok' : 'tag-warn'}`}>
+                {brand.factStatus}
+              </span>
+            </div>
+            <h2>
+              <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+            </h2>
+            <p class="dossier-desc">{brand.tagline}</p>
+            <dl class="dossier-kv mono">
+              <div>
+                <dt>入门价格</dt>
+                <dd>¥{brand.starterPriceCny}/{brand.billingType === '一次性不限时' ? '一次性' : '月'}</dd>
+              </div>
+              <div>
+                <dt>流量 / 单价</dt>
+                <dd>{brand.starterTrafficGb ? `${brand.starterTrafficGb}GB (${getUnitPricePerGb(brand.starterPriceCny, brand.starterTrafficGb)})` : '待核查'}</dd>
+              </div>
+              <div>
+                <dt>优惠码</dt>
+                <dd>{brand.couponCode ?? '暂无'}</dd>
+              </div>
+            </dl>
+            <div class="dossier-actions">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-outline">基础档案</a>
+              <a href={`/reviews/${brand.slug}/`} class="btn btn-outline">深度评测</a>
+              <a
+                href={brand.affUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-primary"
+              >
+                官网 ↗
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-block: 2.25rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+  }
+  .kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+  .page-head h1 {
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    margin: 0.35rem 0 0.65rem;
+    color: #FFFFFF;
+  }
+  .lead {
+    margin: 0;
+    color: var(--ink-secondary);
+    max-width: 70ch;
+  }
+  .dossier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+  .dossier-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .dossier-card.is-top6 {
+    border-color: rgba(16, 185, 129, 0.38);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.06) 0%, var(--bg-surface) 45%);
+  }
+  .dossier-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+  .dossier-num {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34D399;
+  }
+  .dossier-card h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.22rem;
+  }
+  .dossier-card h2 a {
+    text-decoration: none;
+    color: #FFFFFF;
+  }
+  .dossier-card h2 a:hover {
+    color: #34D399;
+  }
+  .dossier-desc {
+    margin: 0 0 1rem;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+  .dossier-kv {
+    margin: auto 0 1rem;
+    border-top: 1px solid var(--border-hairline);
+    padding-top: 0.75rem;
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+  }
+  .dossier-kv div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .dossier-kv dt {
+    color: var(--ink-muted);
+  }
+  .dossier-kv dd {
+    margin: 0;
+    font-weight: 600;
+    color: #FFFFFF;
+  }
+  .dossier-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.85fr;
+    gap: 0.45rem;
+  }
+  .dossier-actions .btn {
+    padding: 0.42rem 0.4rem;
+    font-size: 0.8rem;
+    min-height: 38px;
+  }
+  @media (max-width: 980px) {
+    .dossier-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .dossier-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

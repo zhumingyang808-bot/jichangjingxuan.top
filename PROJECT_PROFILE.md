@@ -1,0 +1,30 @@
+# PROJECT_PROFILE.md — jichangjingxuan.top
+
+- **识别时间：** 2026-12-06
+- **工作区路径：** `c:\Users\Lenovo\Desktop\马来\jichangjingxuan.top`
+- **正式域名：** `https://jichangjingxuan.top`（由工作区目录名 `jichangjingxuan.top` 自动识别，待用户最终确认是否启用 `www`）
+- **站点中文品牌名：** 机场精选（由域名 `jichangjingxuan.top` 拼音语义识别）
+- **站点英文简称：** JichangJingxuan / JCJX
+- **站点定位：** 机场精选评测、透明排行与科学上网决策指南（评测媒体 + 数据比较 + 知识库）
+- **目标读者：** 中文网络用户（涵盖初次接触代理的新手、跨境电商/设计师/远程办公者，以及关注专线稳定度与性价比的进阶用户）
+- **主推品牌与排名顺序：** 依据 `c:\Users\Lenovo\Desktop\资料\12.3新提示词\00机场品牌信息31.txt`：
+  - 前六名固定顺序：1. 快狸、2. 极连云、3. 光年梯、4. 大佬云、5. 光速云、6. 暮光加速
+  - 其余 25 个品牌（共 31 个品牌）按提供资料随机分配后续顺位并完整收录
+- **技术栈：** Astro + TypeScript + Markdown/Content Collections + 原生 CSS Variables + Pagefind / 轻量前端筛选与搜索 + `@astrojs/sitemap`
+- **部署目标：** 静态输出（`dist/`），兼容 Cloudflare Pages / Nginx / Apache
+- **已扫描资料：**
+  - `00_Antigravity_V6.2_建设总指令.md`（V6.2 总控）
+  - `00多站点博客视觉差异化设计与首页创意系统_V2.0.md`（V2.0 视觉系统）
+  - `00_跨博客自动设计记忆系统_V6.2.md`（V6.2 设计记忆系统）
+  - `00机场品牌信息31.txt`（31 家机场品牌、AFF 链接、优惠码、入门价格、卖点）
+  - `01_通用关键词研究与页面映射框架_V3.0.txt`
+  - `02_通用博客架构与内容质量规范_V3.0.txt`
+  - `03_客户端代理通用资料库与核查规范_V3.0.txt`
+  - `04_Antigravity通用博客总执行提示词_V3.0.txt`
+  - `05_通用机场长尾问题库与FAQ生产规范_V3.0.txt`
+  - `06-通用科学上网知识库关键词与文章生产系统_V1.1.md`
+- **缺失模块记录：**
+  - 配套 V6.0 阶段文件（`01_一级专题升级_V6.0_万字级深度建设.md` 至 `05_上线前SEO基础设施_V6.0_多平台接入与发布验收.md`）在提示词目录中未提供，已按 V6.2 规范记录缺失，不声称已执行该模块。
+- **跨博客设计记忆扫描范围：**
+  - 扫描父目录 `c:\Users\Lenovo\Desktop\马来\` 下的 5 个同级站点目录（`ciyuanlianjie.cc`、`fastlinkjic.cc`、`speedcat.blog`、`totorocloud.love`、`wgetyun.cc`），均为空目录，无历史页面或设计资产可导入。
+  - `%USERPROFILE%\Documents\Antigravity-Shared\Portfolio-Design-Registry\` 与 `~/.antigravity/portfolio-design-registry/` 及父目录写入受当前终端沙盒权限限制（Access Denied），已在工作区内 `portfolio-design-registry/`（非 `public/` 目录）建立本地登记库并标记 `GLOBAL_SYNC_PENDING`。

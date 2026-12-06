@@ -1,0 +1,227 @@
+---
+import { SITE_CONFIG } from '@/data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="floating-nav-wrap">
+  <div class="container">
+    <div class="pill-bar">
+      <a href="/" class="brand-mark" aria-label="返回机场精选首页">
+        <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="nav-g" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#10B981" />
+              <stop offset="100%" stop-color="#6366F1" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#070B12" />
+          <rect x="4" y="4" width="56" height="56" rx="13" fill="none" stroke="url(#nav-g)" stroke-width="3" />
+          <polygon points="32,12 50,32 32,52 14,32" fill="none" stroke="#10B981" stroke-width="3" />
+          <circle cx="32" cy="32" r="6" fill="#10B981" />
+        </svg>
+        <span class="brand-text">
+          <strong>{SITE_CONFIG.brandName}</strong>
+          <small class="mono">{SITE_CONFIG.englishName}</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <ul>
+          {
+            SITE_CONFIG.nav.map((item) => {
+              const active =
+                item.href === '/'
+                  ? currentPath === '/'
+                  : currentPath === item.href || currentPath.startsWith(item.href);
+              return (
+                <li>
+                  <a href={item.href} class={active ? 'is-active' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="/search/" class="search-pill" aria-label="站内检索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>搜索</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          id="mobile-menu-toggle"
+        >
+          菜单
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <ul>
+        {
+          SITE_CONFIG.nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/search/">站内搜索</a></li>
+        <li><a href="/methodology/">评测方法与披露</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      toggleBtn.setAttribute('aria-expanded', String(!expanded));
+      drawer.hidden = expanded;
+    });
+  }
+</script>
+
+<style>
+  .floating-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    padding-block: 0.85rem;
+    background: linear-gradient(180deg, rgba(7, 11, 18, 0.92) 0%, rgba(7, 11, 18, 0.55) 80%, transparent 100%);
+  }
+  .pill-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem 0.55rem 0.75rem;
+    background-color: rgba(15, 22, 35, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
+  }
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-text strong {
+    font-size: 1.05rem;
+    color: #FFFFFF;
+  }
+  .brand-text small {
+    font-size: 0.68rem;
+    color: #34D399;
+  }
+  .primary-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .primary-nav a {
+    display: inline-block;
+    padding: 0.42rem 0.78rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+    transition: background-color var(--duration-fast), color var(--duration-fast);
+  }
+  .primary-nav a:hover {
+    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .primary-nav a.is-active {
+    color: #03150E;
+    background-color: #10B981;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .search-pill,
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    color: #F8FAFC;
+    cursor: pointer;
+  }
+  .search-pill:hover,
+  .mobile-menu-btn:hover {
+    border-color: #10B981;
+    color: #34D399;
+  }
+  .mobile-menu-btn {
+    display: none;
+  }
+  .mobile-drawer {
+    margin-top: 0.6rem;
+    padding: 0.85rem;
+    background-color: rgba(15, 22, 35, 0.96);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: var(--radius-md);
+  }
+  .mobile-drawer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .mobile-drawer a {
+    display: block;
+    padding: 0.65rem 0.85rem;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-xs);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 1100px) {
+    .primary-nav {
+      display: none;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+    }
+  }
+</style>
